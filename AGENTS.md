@@ -9,3 +9,5 @@
 
 - C2 containment SQL stays in database/staging/c2_corrections and runs only through the hermetic local runner with a fixed Unix socket, TCP disabled and SQL target guards; why: prevent accidental writes to the connected operational database.
 - C2 table-boundary patches revoke both table and column grants, allow only the existing EPI edit payload, and abort on inherited write privileges; why: table revocation alone cannot remove independent column or inherited access.
+- ACH-02L runs after the unchanged C2 suites in the hermetic runner, uses the verified local definer owner, and compares schema against temporary canonical objects; why: preserve C2 evidence while rejecting schema drift without touching Cloud.
+- ACH-02L cancels through a satellite and stock-triggered compensations, rectifies through an immutable parent link, and fails closed for any unlinked exchange of the employee; why: preserve ledger events without guessing historical associations.

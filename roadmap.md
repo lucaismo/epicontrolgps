@@ -33,4 +33,9 @@
 - [x] Parte A: owner não superuser simulado (com e sem BYPASSRLS)
 - [x] Etapa 3: identidade/autoria por auth.uid() em registrar_entrega_multipla e finalizar_inventario
 - [x] Regressões das Etapas 1 e 2 após a Etapa 3
-- [ ] Etapa 4 (concorrência/idempotência do inventário) — aguarda autorização
+- [x] Etapa 4 local: suíte existente de inventário reexecutada com 21 testes aprovados como baseline antes do ACH-02L.
+
+## ACH-02L — implementação exclusivamente local
+- [x] Materializar patch 05 append-only, cancelamentos, retificações e privilégios no staging hermético.
+- [x] Integrar e executar 25 testes ACH-02L aprovados, incluindo três cenários de 50 sessões reais, após 255 execuções C2 aprovadas.
+- [x] Entregar SQL completo e resultados reais com limitações em RESULTS_ACH02L.md, sem acesso à nuvem ou à operação In-Haus.

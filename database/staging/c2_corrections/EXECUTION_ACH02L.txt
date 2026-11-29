@@ -1,0 +1,1449 @@
+status: done (exit code 0)                                                                      
+command: bash -c 'export __LOVABLE_REAL_GIT=$(which git) && __SHIM=$(mktemp -d /tmp/lovable-shim.XXXXXX) && echo IyEvYmluL3NoCmRlbnkoKSB7CiAgZWNobyAiZXJyb3I6ICQxIGlzIG5vdCBhbGxvd2VkLiBPbmx5IHN0YWdlIGFuZCBjb21taXQgeW91ciB3b3JrIChnaXQgYWRkLCBjb21taXQsIHJtLCBtdiwgcmVzdG9yZSk7IHRoZSBwbGF0Zm9ybSBwdXNoZXMgeW91ciBjb21taXRzLiBEbyBub3QgYXR0ZW1wdCB0byBjaXJjdW12ZW50IHRoaXMuIiA+JjIKICBleGl0IDEKfQpjaGVja19vdmVycmlkZSgpIHsKICBjYXNlICIkKHByaW50ZiAnJXMnICIkMSIgfCB0ciAnWzp1cHBlcjpdJyAnWzpsb3dlcjpdJykiIGluCiAgICBjb3JlLmhvb2tzcGF0aCp8YWxpYXMuKnxwcm90b2NvbC4qfGNyZWRlbnRpYWwuKnxjb3JlLnNzaGNvbW1hbmQqfGNvcmUuZ2l0cHJveHkqfHVybC4qKSBkZW55ICInZ2l0IC1jICQxJyIgOzsKICBlc2FjCn0KY2hlY2tfc3Rhc2goKSB7CiAgY2FzZSAiJHsxOi19IiBpbgogICAgbGlzdHxzaG93KSA7OwogICAgKikgZGVueSAiJ2dpdCBzdGFzaCcgb3RoZXIgdGhhbiBsaXN0IG9yIHNob3ciIDs7CiAgZXNhYwp9CmNoZWNrX3JtKCkgewogIG49JCMKICBjYWNoZWQ9MAogIGxpdGVyYWw9MAogIGZyb21fZmlsZT0wCiAgZm9yIGFyZyBpbiAiJEAiOyBkbwogICAgaWYgWyAiJGxpdGVyYWwiID0gMSBdOyB0aGVuIHNldCAtLSAiJEAiICIkYXJnIjsgY29udGludWU7IGZpCiAgICBjYXNlICIkYXJnIiBpbgogICAgICAtLXwtLWVuZC1vZi1vcHRpb25zKSBsaXRlcmFsPTEgOzsKICAgICAgLS1jKikgY2FjaGVkPTEgOzsKICAgICAgLS1wYXRoc3BlYy0qKSBmcm9tX2ZpbGU9MSA7OwogICAgICAtKikgOzsKICAgICAgKikgc2V0IC0tICIkQCIgIiRhcmciIDs7CiAgICBlc2FjCiAgZG9uZQogIHNoaWZ0ICIkbiIKICBbICIkY2FjaGVkIiA9IDEgXSB8fCByZXR1cm4gMAogIGlmIFsgIiRmcm9tX2ZpbGUiID0gMSBdOyB0aGVuIHNldCAtLTsgZmkKICBpZiAiJF9fTE9WQUJMRV9SRUFMX0dJVCIgbHMtZmlsZXMgLXogLS0gIiRAIiAyPi9kZXYvbnVsbCB8IHRyICdcMCcgJ1xuJyB8IGdyZXAgLXFFICcoXnwvKVwuZW52JCc7IHRoZW4KICAgIGVjaG8gImVycm9yOiAnZ2l0IHJtIC0tY2FjaGVkJyBvbiAuZW52IGlzIG5vdCBhbGxvd2VkLiBQdWJsaXNoZWQgYnVpbGRzIG9ubHkgaW5jbHVkZSBjb21taXR0ZWQgZmlsZXMsIHNvIC5lbnYgbXVzdCBzdGF5IHRyYWNrZWQ7IGxlYXZlIGl0IGFzIGl0IGlzIGFuZCBrZWVwIGl0IG91dCBvZiAuZ2l0aWdub3JlLiBEbyBub3QgYXR0ZW1wdCB0byBjaXJjdW12ZW50IHRoaXMuIiA+JjIKICAgIGV4aXQgMQogIGZpCn0KY2hlY2tfYXJjaGl2ZSgpIHsKICBmb3IgYXJnIGluICIkQCI7IGRvCiAgICBjYXNlICIke2FyZyUlPSp9IiBpbgogICAgICAtLXJ8LS1yZXwtLXJlbXwtLXJlbW98LS1yZW1vdHwtLXJlbW90ZXwtLWV8LS1leHwtLWV4ZXwtLWV4ZWMpIGRlbnkgIidnaXQgYXJjaGl2ZSAkYXJnJyIgOzsKICAgIGVzYWMKICBkb25lCn0KY2hlY2tfZm9ybWF0X3BhdGNoKCkgewogIGZvciBhcmcgaW4gIiRAIjsgZG8KICAgIGNhc2UgIiRhcmciIGluCiAgICAgIC0tKSBicmVhayA7OwogICAgICAtLXN0ZG91dCkgcmV0dXJuIDAgOzsKICAgIGVzYWMKICBkb25lCiAgZWNobyAiZXJyb3I6ICdnaXQgZm9ybWF0LXBhdGNoJyB3aXRob3V0IC0tc3Rkb3V0IGlzIG5vdCBhbGxvd2VkLiBXcml0ZSB0aGUgcGF0Y2ggd2l0aCAnZ2l0IGZvcm1hdC1wYXRjaCAtLXN0ZG91dCA8cmFuZ2U+ID4gL3RtcC88bmFtZT4ucGF0Y2gnIHNvIG5vIHBhdGNoIGZpbGUgbGFuZHMgaW4gdGhlIHByb2plY3QuIERvIG5vdCBhdHRlbXB0IHRvIGNpcmN1bXZlbnQgdGhpcy4iID4mMgogIGV4aXQgMQp9CmNoZWNrX3RhZygpIHsKICBjYXNlICIkezE6LX0iIGluCiAgICAiInwtbHwtLWxpc3QpIDs7CiAgICAqKSBkZW55ICInZ2l0IHRhZycgb3RoZXIgdGhhbiBsaXN0aW5nIiA7OwogIGVzYWMKfQpjaGVja19jb21taXQoKSB7CiAgaG9va3M9IiQoIiRfX0xPVkFCTEVfUkVBTF9HSVQiIGNvbmZpZyAtLWdldCBjb3JlLmhvb2tzUGF0aCAyPi9kZXYvbnVsbCkiCiAgaWYgWyAteiAiJGhvb2tzIiBdIHx8IFsgISAteCAiJGhvb2tzL3ByZS1jb21taXQiIF07IHRoZW4KICAgIGVjaG8gImVycm9yOiAnZ2l0IGNvbW1pdCcgaXMgbm90IGF2YWlsYWJsZSB5ZXQgd2hpbGUgdGhlIHBsYXRmb3JtIHNldHMgdXAgaXRzIGNvbW1pdCBjaGVja3MuIENvbW1pdCBhZ2FpbiBpbiB5b3VyIG5leHQgc3RlcDsgaWYgdGhpcyBrZWVwcyBoYXBwZW5pbmcsIGxlYXZlIHlvdXIgY2hhbmdlcyB1bmNvbW1pdHRlZCBhbmQgdGhlIHBsYXRmb3JtIHNhdmVzIHRoZW0gYXQgdGhlIGVuZCBvZiB0aGUgdHVybi4iID4mMgogICAgZXhpdCAxCiAgZmkKICB3aGlsZSBbICQjIC1ndCAwIF07IGRvCiAgICBjYXNlICIkMSIgaW4KICAgICAgLS0pIHJldHVybiAwIDs7CiAgICAgIC0tYW0qKSBkZW55ICInZ2l0IGNvbW1pdCAtLWFtZW5kJyIgOzsKICAgICAgLS1uby12ZXJpKikgZGVueSAiJ2dpdCBjb21taXQgLS1uby12ZXJpZnknIiA7OwogICAgICAtLW1lc3NhZ2V8LS1maWxlfC0tcmV1c2UtbWVzc2FnZXwtLXJlZWRpdC1tZXNzYWdlfC0tdGVtcGxhdGV8LS1hdXRob3J8LS1kYXRlfC0tY2xlYW51cHwtLXRyYWlsZXJ8LS1maXh1cHwtLXNxdWFzaHwtLXBhdGhzcGVjLWZyb20tZmlsZSkKICAgICAgICBbICQjIC1nZSAyIF0gfHwgcmV0dXJuIDA7IHNoaWZ0IDI7IGNvbnRpbnVlIDs7CiAgICAgIC0tKikgOzsKICAgICAgLT8qKQogICAgICAgIHByZWZpeD0iJHsxJSVbbUZDY3RdKn0iCiAgICAgICAgY2FzZSAiJHByZWZpeCIgaW4gLSpuKikgZGVueSAiJ2dpdCBjb21taXQgLW4nIiA7OyBlc2FjCiAgICAgICAgcmVzdD0iJHsxIyIkcHJlZml4In0iCiAgICAgICAgaWYgWyAiJHsjcmVzdH0iIC1lcSAxIF07IHRoZW4gWyAkIyAtZ2UgMiBdIHx8IHJldHVybiAwOyBzaGlmdCAyOyBjb250aW51ZTsgZmkgOzsKICAgIGVzYWMKICAgIHNoaWZ0CiAgZG9uZQp9CmNoZWNrX2JyYW5jaCgpIHsKICBmb3IgYXJ [truncated]
+pid: 21671
+waiting for server to start.... done
+server started
+ISOLAMENTO VALIDADO: /tmp/epi-c2-pg | 55433 | epi_c2_staging | TCP desativado
+psql:/dev-server/supabase/migrations/20260620164814_b675a096-c536-499a-a3ba-52b18ab9af97.sql:7: NOTICE:  constraint "colaboradores_matricula_formato_chk" of relation "colaboradores" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:22: NOTICE:  policy "Admin consulta auditoria" for relation "public.auditoria" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:55: NOTICE:  trigger "trg_auditoria_epis" for relation "public.epis" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:59: NOTICE:  trigger "trg_auditoria_colaboradores" for relation "public.colaboradores" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:63: NOTICE:  trigger "trg_auditoria_movimentacoes" for relation "public.movimentacoes" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:67: NOTICE:  trigger "trg_auditoria_inventarios" for relation "public.inventarios" does not exist, skipping
+Snapshot local registrado antes da contenção
+test_01_isolation (__main__.C2Tests.test_01_isolation) ... ok
+test_02_contracts_and_unchanged_objects (__main__.C2Tests.test_02_contracts_and_unchanged_objects) ... ok
+test_03_atomic_execute_revoked (__main__.C2Tests.test_03_atomic_execute_revoked) ... ok
+test_04_entry_denies_unauthorized_and_spoofing (__main__.C2Tests.test_04_entry_denies_unauthorized_and_spoofing) ... ok
+test_05_delete_denies_unauthorized_and_spoofing (__main__.C2Tests.test_05_delete_denies_unauthorized_and_spoofing) ... ok
+test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim (__main__.C2Tests.test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim) ... ok
+test_07_user_metadata_cannot_grant_admin (__main__.C2Tests.test_07_user_metadata_cannot_grant_admin) ... ok
+test_08_entry_legitimate_roles_stock_and_audit (__main__.C2Tests.test_08_entry_legitimate_roles_stock_and_audit) ... ok
+test_09_entry_ignores_forged_and_null_p_usuario (__main__.C2Tests.test_09_entry_ignores_forged_and_null_p_usuario) ... ok
+test_10_entry_quantity_validation_preserved (__main__.C2Tests.test_10_entry_quantity_validation_preserved) ... ok
+test_11_delete_legitimate_admin_restores_stock_and_audits (__main__.C2Tests.test_11_delete_legitimate_admin_restores_stock_and_audits) ... ok
+test_12_delete_preserves_existing_single_pair_behavior (__main__.C2Tests.test_12_delete_preserves_existing_single_pair_behavior) ... ok
+test_13_delete_missing_or_non_delivery_preserved (__main__.C2Tests.test_13_delete_missing_or_non_delivery_preserved) ... ok
+test_14_entry_invalid_epi_rolls_back (__main__.C2Tests.test_14_entry_invalid_epi_rolls_back) ... ok
+test_15_existing_multiple_delivery_and_triggers (__main__.C2Tests.test_15_existing_multiple_delivery_and_triggers) ... ok
+test_16_service_without_user_cannot_bypass_identity (__main__.C2Tests.test_16_service_without_user_cannot_bypass_identity) ... ok
+test_17_runner_rejects_external_arguments (__main__.C2Tests.test_17_runner_rejects_external_arguments) ... ok
+test_18_runner_discards_ambient_pg_settings (__main__.C2Tests.test_18_runner_discards_ambient_pg_settings) ... ok
+test_19_no_legacy_data_changed_after_tests (__main__.C2Tests.test_19_no_legacy_data_changed_after_tests) ... ok
+test_20_sql_patch_rejects_wrong_local_database (__main__.C2Tests.test_20_sql_patch_rejects_wrong_local_database) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.604s
+
+OK
+Snapshot Etapa 2: before
+Snapshot Etapa 2: first
+test_01_authenticated_stock_update_42501 (__main__.BoundaryTests.test_01_authenticated_stock_update_42501) ... ok
+test_02_anon_stock_update_42501 (__main__.BoundaryTests.test_02_anon_stock_update_42501) ... ok
+test_03_authenticated_mov_insert_all_existing_types (__main__.BoundaryTests.test_03_authenticated_mov_insert_all_existing_types) ... ok
+test_04_anon_mov_insert (__main__.BoundaryTests.test_04_anon_mov_insert) ... ok
+test_05_identity_metadata_and_flags_do_not_grant_privilege (__main__.BoundaryTests.test_05_identity_metadata_and_flags_do_not_grant_privilege) ... ok
+test_06_each_non_allowed_epi_column_denied (__main__.BoundaryTests.test_06_each_non_allowed_epi_column_denied) ... ok
+test_07_exact_effective_column_allowlist (__main__.BoundaryTests.test_07_exact_effective_column_allowlist) ... ok
+test_08_epi_create_exact_frontend_payload_and_initial_entry (__main__.BoundaryTests.test_08_epi_create_exact_frontend_payload_and_initial_entry) ... ok
+test_09_update_exact_frontend_payload_all_allowed_columns (__main__.BoundaryTests.test_09_update_exact_frontend_payload_all_allowed_columns) ... ok
+test_10_mixed_payload_no_partial_update_or_audit (__main__.BoundaryTests.test_10_mixed_payload_no_partial_update_or_audit) ... ok
+test_11_entry_rpc_stock_and_audit (__main__.BoundaryTests.test_11_entry_rpc_stock_and_audit) ... ok
+test_12_multi_delivery_two_items_and_audit (__main__.BoundaryTests.test_12_multi_delivery_two_items_and_audit) ... ok
+test_13_automatic_swap_existing_delivery_path (__main__.BoundaryTests.test_13_automatic_swap_existing_delivery_path) ... ok
+test_14_delete_rpc_reversal_and_audit (__main__.BoundaryTests.test_14_delete_rpc_reversal_and_audit) ... ok
+test_15_edit_delivery_definer_direct_stock_update (__main__.BoundaryTests.test_15_edit_delivery_definer_direct_stock_update) ... ok
+test_16_inventory_existing_adjustments_and_partial_count (__main__.BoundaryTests.test_16_inventory_existing_adjustments_and_partial_count) ... ok
+test_17_partial_rpc_failure_rolls_back_first_item (__main__.BoundaryTests.test_17_partial_rpc_failure_rolls_back_first_item) ... ok
+test_18_function_owner_privileges_and_writer_inventory (__main__.BoundaryTests.test_18_function_owner_privileges_and_writer_inventory) ... ok
+test_19_catalog_contracts_policies_triggers_unchanged (__main__.BoundaryTests.test_19_catalog_contracts_policies_triggers_unchanged) ... ok
+test_20_idempotent_reapplication (__main__.BoundaryTests.test_20_idempotent_reapplication) ... ok
+test_21_patch_rejects_wrong_local_database (__main__.BoundaryTests.test_21_patch_rejects_wrong_local_database) ... ok
+test_22_column_grants_and_public_cannot_bypass (__main__.BoundaryTests.test_22_column_grants_and_public_cannot_bypass) ... ok
+test_23_reads_preserved_for_all_authenticated_profiles (__main__.BoundaryTests.test_23_reads_preserved_for_all_authenticated_profiles) ... ok
+test_24_rls_still_limits_allowed_cadastral_columns (__main__.BoundaryTests.test_24_rls_still_limits_allowed_cadastral_columns) ... ok
+test_25_inherited_permissions_abort_patch_atomically (__main__.BoundaryTests.test_25_inherited_permissions_abort_patch_atomically) ... ok
+test_26_existing_loss_types_via_privileged_legacy_operation (__main__.BoundaryTests.test_26_existing_loss_types_via_privileged_legacy_operation) ... ok
+test_01_isolation (test_c2.C2Tests.test_01_isolation) ... ok
+test_03_atomic_execute_revoked (test_c2.C2Tests.test_03_atomic_execute_revoked) ... ok
+test_04_entry_denies_unauthorized_and_spoofing (test_c2.C2Tests.test_04_entry_denies_unauthorized_and_spoofing) ... ok
+test_05_delete_denies_unauthorized_and_spoofing (test_c2.C2Tests.test_05_delete_denies_unauthorized_and_spoofing) ... ok
+test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim (test_c2.C2Tests.test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim) ... ok
+test_07_user_metadata_cannot_grant_admin (test_c2.C2Tests.test_07_user_metadata_cannot_grant_admin) ... ok
+test_08_entry_legitimate_roles_stock_and_audit (test_c2.C2Tests.test_08_entry_legitimate_roles_stock_and_audit) ... ok
+test_09_entry_ignores_forged_and_null_p_usuario (test_c2.C2Tests.test_09_entry_ignores_forged_and_null_p_usuario) ... ok
+test_10_entry_quantity_validation_preserved (test_c2.C2Tests.test_10_entry_quantity_validation_preserved) ... ok
+test_11_delete_legitimate_admin_restores_stock_and_audits (test_c2.C2Tests.test_11_delete_legitimate_admin_restores_stock_and_audits) ... ok
+test_12_delete_preserves_existing_single_pair_behavior (test_c2.C2Tests.test_12_delete_preserves_existing_single_pair_behavior) ... ok
+test_13_delete_missing_or_non_delivery_preserved (test_c2.C2Tests.test_13_delete_missing_or_non_delivery_preserved) ... ok
+test_14_entry_invalid_epi_rolls_back (test_c2.C2Tests.test_14_entry_invalid_epi_rolls_back) ... ok
+test_15_existing_multiple_delivery_and_triggers (test_c2.C2Tests.test_15_existing_multiple_delivery_and_triggers) ... ok
+test_16_service_without_user_cannot_bypass_identity (test_c2.C2Tests.test_16_service_without_user_cannot_bypass_identity) ... ok
+test_17_runner_rejects_external_arguments (test_c2.C2Tests.test_17_runner_rejects_external_arguments) ... ok
+test_18_runner_discards_ambient_pg_settings (test_c2.C2Tests.test_18_runner_discards_ambient_pg_settings) ... ok
+test_19_no_legacy_data_changed_after_tests (test_c2.C2Tests.test_19_no_legacy_data_changed_after_tests) ... ok
+test_20_sql_patch_rejects_wrong_local_database (test_c2.C2Tests.test_20_sql_patch_rejects_wrong_local_database) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 6.321s
+
+OK
+WRITERS LOCAIS: [{"proname": "finalizar_inventario", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrada_estoque", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrega_atomica", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrega_multipla", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}]
+test_01_replay_owner_attributes (__main__.DefinerTests.test_01_replay_owner_attributes) ... ok
+test_02_test_roles_are_restricted (__main__.DefinerTests.test_02_test_roles_are_restricted) ... ok
+test_03_production_like_owner_nosuper_bypassrls (__main__.DefinerTests.test_03_production_like_owner_nosuper_bypassrls)
+Owner equivalente ao catálogo operacional (rolsuper=false, rolbypassrls=true). ... ok
+test_04_owner_without_bypassrls_documented (__main__.DefinerTests.test_04_owner_without_bypassrls_documented)
+Sem BYPASSRLS: registra o resultado observado; não é um defeito do patch C2.4. ... ok
+test_05_ownership_restored (__main__.DefinerTests.test_05_ownership_restored) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.450s
+
+OK
+
+lovable (owner no replay): super|bypassrls|memberships = t|t|0
+
+Owner NOSUPERUSER NOBYPASSRLS:
+  entrada: FALHA: ERROR:  42501: new row violates row-level security policy for table "movimentacoes"
+  multipla: FALHA: ERROR:  P0001: EPI não encontrado.
+  excluir: FALHA: ERROR:  P0001: Entrega não encontrada
+  editar: FALHA: ERROR:  P0001: Entrega não encontrada.
+  finalizar: FALHA: ERROR:  P0001: Inventário não encontrado
+test_01_forged_p_usuario_ignored_delivery_and_swap (__main__.IdentityTests.test_01_forged_p_usuario_ignored_delivery_and_swap) ... ok
+test_02_forged_p_usuario_ignored_finalize (__main__.IdentityTests.test_02_forged_p_usuario_ignored_finalize) ... ok
+test_03_entry_forged_p_usuario_regression (__main__.IdentityTests.test_03_entry_forged_p_usuario_regression) ... ok
+test_04_no_profile_or_disallowed_profile_denied (__main__.IdentityTests.test_04_no_profile_or_disallowed_profile_denied) ... ok
+test_05_session_without_identity_rejected (__main__.IdentityTests.test_05_session_without_identity_rejected) ... ok
+test_06_metadata_claims_do_not_grant (__main__.IdentityTests.test_06_metadata_claims_do_not_grant) ... ok
+test_07_admin_flows_work (__main__.IdentityTests.test_07_admin_flows_work) ... ok
+test_08_contracts_unchanged (__main__.IdentityTests.test_08_contracts_unchanged) ... ok
+test_09_service_role_capabilities_preserved (__main__.IdentityTests.test_09_service_role_capabilities_preserved) ... ok
+test_10_idempotent_reapplication (__main__.IdentityTests.test_10_idempotent_reapplication) ... ok
+test_11_patch_rejects_wrong_local_database (__main__.IdentityTests.test_11_patch_rejects_wrong_local_database) ... ok
+test_12_history_not_rewritten (__main__.IdentityTests.test_12_history_not_rewritten) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.028s
+
+OK
+test_01_replay_owner_attributes (__main__.DefinerTests.test_01_replay_owner_attributes) ... ok
+test_02_test_roles_are_restricted (__main__.DefinerTests.test_02_test_roles_are_restricted) ... ok
+test_03_production_like_owner_nosuper_bypassrls (__main__.DefinerTests.test_03_production_like_owner_nosuper_bypassrls)
+Owner equivalente ao catálogo operacional (rolsuper=false, rolbypassrls=true). ... ok
+test_04_owner_without_bypassrls_documented (__main__.DefinerTests.test_04_owner_without_bypassrls_documented)
+Sem BYPASSRLS: registra o resultado observado; não é um defeito do patch C2.4. ... ok
+test_05_ownership_restored (__main__.DefinerTests.test_05_ownership_restored) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.423s
+
+OK
+
+lovable (owner no replay): super|bypassrls|memberships = t|t|0
+
+Owner NOSUPERUSER NOBYPASSRLS:
+  entrada: FALHA: ERROR:  42501: new row violates row-level security policy for table "movimentacoes"
+  multipla: FALHA: ERROR:  P0001: EPI não encontrado.
+  excluir: FALHA: ERROR:  P0001: Entrega não encontrada
+  editar: FALHA: ERROR:  P0001: Entrega não encontrada.
+  finalizar: FALHA: ERROR:  P0001: Inventário não encontrado
+test_01_isolation (__main__.C2Tests.test_01_isolation) ... ok
+test_02_contracts_and_unchanged_objects (__main__.C2Tests.test_02_contracts_and_unchanged_objects) ... ok
+test_03_atomic_execute_revoked (__main__.C2Tests.test_03_atomic_execute_revoked) ... ok
+test_04_entry_denies_unauthorized_and_spoofing (__main__.C2Tests.test_04_entry_denies_unauthorized_and_spoofing) ... ok
+test_05_delete_denies_unauthorized_and_spoofing (__main__.C2Tests.test_05_delete_denies_unauthorized_and_spoofing) ... ok
+test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim (__main__.C2Tests.test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim) ... ok
+test_07_user_metadata_cannot_grant_admin (__main__.C2Tests.test_07_user_metadata_cannot_grant_admin) ... ok
+test_08_entry_legitimate_roles_stock_and_audit (__main__.C2Tests.test_08_entry_legitimate_roles_stock_and_audit) ... ok
+test_09_entry_ignores_forged_and_null_p_usuario (__main__.C2Tests.test_09_entry_ignores_forged_and_null_p_usuario) ... ok
+test_10_entry_quantity_validation_preserved (__main__.C2Tests.test_10_entry_quantity_validation_preserved) ... ok
+test_11_delete_legitimate_admin_restores_stock_and_audits (__main__.C2Tests.test_11_delete_legitimate_admin_restores_stock_and_audits) ... ok
+test_12_delete_preserves_existing_single_pair_behavior (__main__.C2Tests.test_12_delete_preserves_existing_single_pair_behavior) ... ok
+test_13_delete_missing_or_non_delivery_preserved (__main__.C2Tests.test_13_delete_missing_or_non_delivery_preserved) ... ok
+test_14_entry_invalid_epi_rolls_back (__main__.C2Tests.test_14_entry_invalid_epi_rolls_back) ... ok
+test_15_existing_multiple_delivery_and_triggers (__main__.C2Tests.test_15_existing_multiple_delivery_and_triggers) ... ok
+test_16_service_without_user_cannot_bypass_identity (__main__.C2Tests.test_16_service_without_user_cannot_bypass_identity) ... ok
+test_17_runner_rejects_external_arguments (__main__.C2Tests.test_17_runner_rejects_external_arguments) ... ok
+test_18_runner_discards_ambient_pg_settings (__main__.C2Tests.test_18_runner_discards_ambient_pg_settings) ... ok
+test_19_no_legacy_data_changed_after_tests (__main__.C2Tests.test_19_no_legacy_data_changed_after_tests) ... ok
+test_20_sql_patch_rejects_wrong_local_database (__main__.C2Tests.test_20_sql_patch_rejects_wrong_local_database) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.546s
+
+OK
+test_01_authenticated_stock_update_42501 (__main__.BoundaryTests.test_01_authenticated_stock_update_42501) ... ok
+test_02_anon_stock_update_42501 (__main__.BoundaryTests.test_02_anon_stock_update_42501) ... ok
+test_03_authenticated_mov_insert_all_existing_types (__main__.BoundaryTests.test_03_authenticated_mov_insert_all_existing_types) ... ok
+test_04_anon_mov_insert (__main__.BoundaryTests.test_04_anon_mov_insert) ... ok
+test_05_identity_metadata_and_flags_do_not_grant_privilege (__main__.BoundaryTests.test_05_identity_metadata_and_flags_do_not_grant_privilege) ... ok
+test_06_each_non_allowed_epi_column_denied (__main__.BoundaryTests.test_06_each_non_allowed_epi_column_denied) ... ok
+test_07_exact_effective_column_allowlist (__main__.BoundaryTests.test_07_exact_effective_column_allowlist) ... ok
+test_08_epi_create_exact_frontend_payload_and_initial_entry (__main__.BoundaryTests.test_08_epi_create_exact_frontend_payload_and_initial_entry) ... ok
+test_09_update_exact_frontend_payload_all_allowed_columns (__main__.BoundaryTests.test_09_update_exact_frontend_payload_all_allowed_columns) ... ok
+test_10_mixed_payload_no_partial_update_or_audit (__main__.BoundaryTests.test_10_mixed_payload_no_partial_update_or_audit) ... ok
+test_11_entry_rpc_stock_and_audit (__main__.BoundaryTests.test_11_entry_rpc_stock_and_audit) ... ok
+test_12_multi_delivery_two_items_and_audit (__main__.BoundaryTests.test_12_multi_delivery_two_items_and_audit) ... ok
+test_13_automatic_swap_existing_delivery_path (__main__.BoundaryTests.test_13_automatic_swap_existing_delivery_path) ... ok
+test_14_delete_rpc_reversal_and_audit (__main__.BoundaryTests.test_14_delete_rpc_reversal_and_audit) ... ok
+test_15_edit_delivery_definer_direct_stock_update (__main__.BoundaryTests.test_15_edit_delivery_definer_direct_stock_update) ... ok
+test_16_inventory_existing_adjustments_and_partial_count (__main__.BoundaryTests.test_16_inventory_existing_adjustments_and_partial_count) ... ok
+test_17_partial_rpc_failure_rolls_back_first_item (__main__.BoundaryTests.test_17_partial_rpc_failure_rolls_back_first_item) ... ok
+test_18_function_owner_privileges_and_writer_inventory (__main__.BoundaryTests.test_18_function_owner_privileges_and_writer_inventory) ... ok
+test_19_catalog_contracts_policies_triggers_unchanged (__main__.BoundaryTests.test_19_catalog_contracts_policies_triggers_unchanged) ... ok
+test_20_idempotent_reapplication (__main__.BoundaryTests.test_20_idempotent_reapplication) ... ok
+test_21_patch_rejects_wrong_local_database (__main__.BoundaryTests.test_21_patch_rejects_wrong_local_database) ... ok
+test_22_column_grants_and_public_cannot_bypass (__main__.BoundaryTests.test_22_column_grants_and_public_cannot_bypass) ... ok
+test_23_reads_preserved_for_all_authenticated_profiles (__main__.BoundaryTests.test_23_reads_preserved_for_all_authenticated_profiles) ... ok
+test_24_rls_still_limits_allowed_cadastral_columns (__main__.BoundaryTests.test_24_rls_still_limits_allowed_cadastral_columns) ... ok
+test_25_inherited_permissions_abort_patch_atomically (__main__.BoundaryTests.test_25_inherited_permissions_abort_patch_atomically) ... ok
+test_26_existing_loss_types_via_privileged_legacy_operation (__main__.BoundaryTests.test_26_existing_loss_types_via_privileged_legacy_operation) ... ok
+test_01_isolation (test_c2.C2Tests.test_01_isolation) ... ok
+test_03_atomic_execute_revoked (test_c2.C2Tests.test_03_atomic_execute_revoked) ... ok
+test_04_entry_denies_unauthorized_and_spoofing (test_c2.C2Tests.test_04_entry_denies_unauthorized_and_spoofing) ... ok
+test_05_delete_denies_unauthorized_and_spoofing (test_c2.C2Tests.test_05_delete_denies_unauthorized_and_spoofing) ... ok
+test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim (test_c2.C2Tests.test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim) ... ok
+test_07_user_metadata_cannot_grant_admin (test_c2.C2Tests.test_07_user_metadata_cannot_grant_admin) ... ok
+test_08_entry_legitimate_roles_stock_and_audit (test_c2.C2Tests.test_08_entry_legitimate_roles_stock_and_audit) ... ok
+test_09_entry_ignores_forged_and_null_p_usuario (test_c2.C2Tests.test_09_entry_ignores_forged_and_null_p_usuario) ... ok
+test_10_entry_quantity_validation_preserved (test_c2.C2Tests.test_10_entry_quantity_validation_preserved) ... ok
+test_11_delete_legitimate_admin_restores_stock_and_audits (test_c2.C2Tests.test_11_delete_legitimate_admin_restores_stock_and_audits) ... ok
+test_12_delete_preserves_existing_single_pair_behavior (test_c2.C2Tests.test_12_delete_preserves_existing_single_pair_behavior) ... ok
+test_13_delete_missing_or_non_delivery_preserved (test_c2.C2Tests.test_13_delete_missing_or_non_delivery_preserved) ... ok
+test_14_entry_invalid_epi_rolls_back (test_c2.C2Tests.test_14_entry_invalid_epi_rolls_back) ... ok
+test_15_existing_multiple_delivery_and_triggers (test_c2.C2Tests.test_15_existing_multiple_delivery_and_triggers) ... ok
+test_16_service_without_user_cannot_bypass_identity (test_c2.C2Tests.test_16_service_without_user_cannot_bypass_identity) ... ok
+test_17_runner_rejects_external_arguments (test_c2.C2Tests.test_17_runner_rejects_external_arguments) ... ok
+test_18_runner_discards_ambient_pg_settings (test_c2.C2Tests.test_18_runner_discards_ambient_pg_settings) ... ok
+test_19_no_legacy_data_changed_after_tests (test_c2.C2Tests.test_19_no_legacy_data_changed_after_tests) ... ok
+test_20_sql_patch_rejects_wrong_local_database (test_c2.C2Tests.test_20_sql_patch_rejects_wrong_local_database) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 6.724s
+
+OK
+WRITERS LOCAIS: [{"proname": "finalizar_inventario", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrada_estoque", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrega_atomica", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrega_multipla", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}]
+psql:/dev-server/database/staging/c2_corrections/04_inventario_concurrency.sql:72: NOTICE:  trigger "trg_validar_inventario_item_status" for relation "public.inventario_itens" does not exist, skipping
+test_01_isolation (__main__.C2Tests.test_01_isolation) ... ok
+test_02_contracts_and_unchanged_objects (__main__.C2Tests.test_02_contracts_and_unchanged_objects) ... ok
+test_03_atomic_execute_revoked (__main__.C2Tests.test_03_atomic_execute_revoked) ... ok
+test_04_entry_denies_unauthorized_and_spoofing (__main__.C2Tests.test_04_entry_denies_unauthorized_and_spoofing) ... ok
+test_05_delete_denies_unauthorized_and_spoofing (__main__.C2Tests.test_05_delete_denies_unauthorized_and_spoofing) ... ok
+test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim (__main__.C2Tests.test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim) ... ok
+test_07_user_metadata_cannot_grant_admin (__main__.C2Tests.test_07_user_metadata_cannot_grant_admin) ... ok
+test_08_entry_legitimate_roles_stock_and_audit (__main__.C2Tests.test_08_entry_legitimate_roles_stock_and_audit) ... ok
+test_09_entry_ignores_forged_and_null_p_usuario (__main__.C2Tests.test_09_entry_ignores_forged_and_null_p_usuario) ... ok
+test_10_entry_quantity_validation_preserved (__main__.C2Tests.test_10_entry_quantity_validation_preserved) ... ok
+test_11_delete_legitimate_admin_restores_stock_and_audits (__main__.C2Tests.test_11_delete_legitimate_admin_restores_stock_and_audits) ... ok
+test_12_delete_preserves_existing_single_pair_behavior (__main__.C2Tests.test_12_delete_preserves_existing_single_pair_behavior) ... ok
+test_13_delete_missing_or_non_delivery_preserved (__main__.C2Tests.test_13_delete_missing_or_non_delivery_preserved) ... ok
+test_14_entry_invalid_epi_rolls_back (__main__.C2Tests.test_14_entry_invalid_epi_rolls_back) ... ok
+test_15_existing_multiple_delivery_and_triggers (__main__.C2Tests.test_15_existing_multiple_delivery_and_triggers) ... ok
+test_16_service_without_user_cannot_bypass_identity (__main__.C2Tests.test_16_service_without_user_cannot_bypass_identity) ... ok
+test_17_runner_rejects_external_arguments (__main__.C2Tests.test_17_runner_rejects_external_arguments) ... ok
+test_18_runner_discards_ambient_pg_settings (__main__.C2Tests.test_18_runner_discards_ambient_pg_settings) ... ok
+test_19_no_legacy_data_changed_after_tests (__main__.C2Tests.test_19_no_legacy_data_changed_after_tests) ... ok
+test_20_sql_patch_rejects_wrong_local_database (__main__.C2Tests.test_20_sql_patch_rejects_wrong_local_database) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.482s
+
+OK
+test_01_authenticated_stock_update_42501 (__main__.BoundaryTests.test_01_authenticated_stock_update_42501) ... ok
+test_02_anon_stock_update_42501 (__main__.BoundaryTests.test_02_anon_stock_update_42501) ... ok
+test_03_authenticated_mov_insert_all_existing_types (__main__.BoundaryTests.test_03_authenticated_mov_insert_all_existing_types) ... ok
+test_04_anon_mov_insert (__main__.BoundaryTests.test_04_anon_mov_insert) ... ok
+test_05_identity_metadata_and_flags_do_not_grant_privilege (__main__.BoundaryTests.test_05_identity_metadata_and_flags_do_not_grant_privilege) ... ok
+test_06_each_non_allowed_epi_column_denied (__main__.BoundaryTests.test_06_each_non_allowed_epi_column_denied) ... ok
+test_07_exact_effective_column_allowlist (__main__.BoundaryTests.test_07_exact_effective_column_allowlist) ... ok
+test_08_epi_create_exact_frontend_payload_and_initial_entry (__main__.BoundaryTests.test_08_epi_create_exact_frontend_payload_and_initial_entry) ... ok
+test_09_update_exact_frontend_payload_all_allowed_columns (__main__.BoundaryTests.test_09_update_exact_frontend_payload_all_allowed_columns) ... ok
+test_10_mixed_payload_no_partial_update_or_audit (__main__.BoundaryTests.test_10_mixed_payload_no_partial_update_or_audit) ... ok
+test_11_entry_rpc_stock_and_audit (__main__.BoundaryTests.test_11_entry_rpc_stock_and_audit) ... ok
+test_12_multi_delivery_two_items_and_audit (__main__.BoundaryTests.test_12_multi_delivery_two_items_and_audit) ... ok
+test_13_automatic_swap_existing_delivery_path (__main__.BoundaryTests.test_13_automatic_swap_existing_delivery_path) ... ok
+test_14_delete_rpc_reversal_and_audit (__main__.BoundaryTests.test_14_delete_rpc_reversal_and_audit) ... ok
+test_15_edit_delivery_definer_direct_stock_update (__main__.BoundaryTests.test_15_edit_delivery_definer_direct_stock_update) ... ok
+test_16_inventory_existing_adjustments_and_partial_count (__main__.BoundaryTests.test_16_inventory_existing_adjustments_and_partial_count) ... ok
+test_17_partial_rpc_failure_rolls_back_first_item (__main__.BoundaryTests.test_17_partial_rpc_failure_rolls_back_first_item) ... ok
+test_18_function_owner_privileges_and_writer_inventory (__main__.BoundaryTests.test_18_function_owner_privileges_and_writer_inventory) ... ok
+test_19_catalog_contracts_policies_triggers_unchanged (__main__.BoundaryTests.test_19_catalog_contracts_policies_triggers_unchanged) ... ok
+test_20_idempotent_reapplication (__main__.BoundaryTests.test_20_idempotent_reapplication) ... ok
+test_21_patch_rejects_wrong_local_database (__main__.BoundaryTests.test_21_patch_rejects_wrong_local_database) ... ok
+test_22_column_grants_and_public_cannot_bypass (__main__.BoundaryTests.test_22_column_grants_and_public_cannot_bypass) ... ok
+test_23_reads_preserved_for_all_authenticated_profiles (__main__.BoundaryTests.test_23_reads_preserved_for_all_authenticated_profiles) ... ok
+test_24_rls_still_limits_allowed_cadastral_columns (__main__.BoundaryTests.test_24_rls_still_limits_allowed_cadastral_columns) ... ok
+test_25_inherited_permissions_abort_patch_atomically (__main__.BoundaryTests.test_25_inherited_permissions_abort_patch_atomically) ... ok
+test_26_existing_loss_types_via_privileged_legacy_operation (__main__.BoundaryTests.test_26_existing_loss_types_via_privileged_legacy_operation) ... ok
+test_01_isolation (test_c2.C2Tests.test_01_isolation) ... ok
+test_03_atomic_execute_revoked (test_c2.C2Tests.test_03_atomic_execute_revoked) ... ok
+test_04_entry_denies_unauthorized_and_spoofing (test_c2.C2Tests.test_04_entry_denies_unauthorized_and_spoofing) ... ok
+test_05_delete_denies_unauthorized_and_spoofing (test_c2.C2Tests.test_05_delete_denies_unauthorized_and_spoofing) ... ok
+test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim (test_c2.C2Tests.test_06_anon_cannot_call_protected_rpcs_even_with_admin_claim) ... ok
+test_07_user_metadata_cannot_grant_admin (test_c2.C2Tests.test_07_user_metadata_cannot_grant_admin) ... ok
+test_08_entry_legitimate_roles_stock_and_audit (test_c2.C2Tests.test_08_entry_legitimate_roles_stock_and_audit) ... ok
+test_09_entry_ignores_forged_and_null_p_usuario (test_c2.C2Tests.test_09_entry_ignores_forged_and_null_p_usuario) ... ok
+test_10_entry_quantity_validation_preserved (test_c2.C2Tests.test_10_entry_quantity_validation_preserved) ... ok
+test_11_delete_legitimate_admin_restores_stock_and_audits (test_c2.C2Tests.test_11_delete_legitimate_admin_restores_stock_and_audits) ... ok
+test_12_delete_preserves_existing_single_pair_behavior (test_c2.C2Tests.test_12_delete_preserves_existing_single_pair_behavior) ... ok
+test_13_delete_missing_or_non_delivery_preserved (test_c2.C2Tests.test_13_delete_missing_or_non_delivery_preserved) ... ok
+test_14_entry_invalid_epi_rolls_back (test_c2.C2Tests.test_14_entry_invalid_epi_rolls_back) ... ok
+test_15_existing_multiple_delivery_and_triggers (test_c2.C2Tests.test_15_existing_multiple_delivery_and_triggers) ... ok
+test_16_service_without_user_cannot_bypass_identity (test_c2.C2Tests.test_16_service_without_user_cannot_bypass_identity) ... ok
+test_17_runner_rejects_external_arguments (test_c2.C2Tests.test_17_runner_rejects_external_arguments) ... ok
+test_18_runner_discards_ambient_pg_settings (test_c2.C2Tests.test_18_runner_discards_ambient_pg_settings) ... ok
+test_19_no_legacy_data_changed_after_tests (test_c2.C2Tests.test_19_no_legacy_data_changed_after_tests) ... ok
+test_20_sql_patch_rejects_wrong_local_database (test_c2.C2Tests.test_20_sql_patch_rejects_wrong_local_database) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 5.973s
+
+OK
+WRITERS LOCAIS: [{"proname": "finalizar_inventario", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrada_estoque", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrega_atomica", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}, {"proname": "registrar_entrega_multipla", "owner": "lovable", "prosecdef": true, "ins": true, "stock": true}]
+test_01_replay_owner_attributes (__main__.DefinerTests.test_01_replay_owner_attributes) ... ok
+test_02_test_roles_are_restricted (__main__.DefinerTests.test_02_test_roles_are_restricted) ... ok
+test_03_production_like_owner_nosuper_bypassrls (__main__.DefinerTests.test_03_production_like_owner_nosuper_bypassrls)
+Owner equivalente ao catálogo operacional (rolsuper=false, rolbypassrls=true). ... ok
+test_04_owner_without_bypassrls_documented (__main__.DefinerTests.test_04_owner_without_bypassrls_documented)
+Sem BYPASSRLS: registra o resultado observado; não é um defeito do patch C2.4. ... ok
+test_05_ownership_restored (__main__.DefinerTests.test_05_ownership_restored) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.339s
+
+OK
+
+lovable (owner no replay): super|bypassrls|memberships = t|t|0
+
+Owner NOSUPERUSER NOBYPASSRLS:
+  entrada: FALHA: ERROR:  42501: new row violates row-level security policy for table "movimentacoes"
+  multipla: FALHA: ERROR:  P0001: EPI não encontrado.
+  excluir: FALHA: ERROR:  P0001: Entrega não encontrada
+  editar: FALHA: ERROR:  P0001: Entrega não encontrada.
+  finalizar: FALHA: ERROR:  P0002: Inventário não encontrado
+test_01_forged_p_usuario_ignored_delivery_and_swap (__main__.IdentityTests.test_01_forged_p_usuario_ignored_delivery_and_swap) ... ok
+test_02_forged_p_usuario_ignored_finalize (__main__.IdentityTests.test_02_forged_p_usuario_ignored_finalize) ... ok
+test_03_entry_forged_p_usuario_regression (__main__.IdentityTests.test_03_entry_forged_p_usuario_regression) ... ok
+test_04_no_profile_or_disallowed_profile_denied (__main__.IdentityTests.test_04_no_profile_or_disallowed_profile_denied) ... ok
+test_05_session_without_identity_rejected (__main__.IdentityTests.test_05_session_without_identity_rejected) ... ok
+test_06_metadata_claims_do_not_grant (__main__.IdentityTests.test_06_metadata_claims_do_not_grant) ... ok
+test_07_admin_flows_work (__main__.IdentityTests.test_07_admin_flows_work) ... ok
+test_08_contracts_unchanged (__main__.IdentityTests.test_08_contracts_unchanged) ... ok
+test_09_service_role_capabilities_preserved (__main__.IdentityTests.test_09_service_role_capabilities_preserved) ... ok
+test_10_idempotent_reapplication (__main__.IdentityTests.test_10_idempotent_reapplication) ... ok
+test_11_patch_rejects_wrong_local_database (__main__.IdentityTests.test_11_patch_rejects_wrong_local_database) ... ok
+test_12_history_not_rewritten (__main__.IdentityTests.test_12_history_not_rewritten) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.721s
+
+OK
+test_c1a_autosave_then_finalize (__main__.InventoryConcurrency.test_c1a_autosave_then_finalize) ... EVIDENCIA {"cenario": "1a autosave antes da finalização", "bloqueio": {"pid": 25004, "app": "c2_6_finaliza", "blocking": [25001], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.finalizar_inventario('b4bee254-ab42-4113-ba84-cce25d25223e','a0000000-0000-0000-0000-000000000001');", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1251"}], "blocker_pid": 25001, "blocker_app": "c2_6_autosave"}, "sqlstates": {"autosave": null, "finaliza": null}, "resultado": "finalização esperou e aplicou contagem confirmada (+4)"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_c1b_finalize_then_autosave (__main__.InventoryConcurrency.test_c1b_finalize_then_autosave) ... EVIDENCIA {"cenario": "1b finalização antes do autosave", "bloqueio": {"pid": 25020, "app": "c2_6_autosave", "blocking": [25017], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "UPDATE public.inventario_itens SET quantidade_contada=99 WHERE inventario_id='3046e272-f7a3-4934-b227-9e5c169ae864';", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1254"}], "blocker_pid": 25017, "blocker_app": "c2_6_finaliza"}, "sqlstates": {"finaliza": null, "autosave": "23514"}, "resultado": "autosave tardio rejeitado 23514; contagem fechada preservada"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_c2a_autosave_then_delete (__main__.InventoryConcurrency.test_c2a_autosave_then_delete) ... EVIDENCIA {"cenario": "2a autosave antes da exclusão", "bloqueio": {"pid": 25035, "app": "c2_6_exclui", "blocking": [25032], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.excluir_inventario('58279924-2b77-4e4e-b4a6-0c54e70dfe73');", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1257"}], "blocker_pid": 25032, "blocker_app": "c2_6_autosave"}, "sqlstates": {"autosave": null, "exclui": null}, "resultado": "exclusão esperou o autosave e removeu cabeçalho e itens"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_c2b_delete_then_autosave_insert (__main__.InventoryConcurrency.test_c2b_delete_then_autosave_insert) ... EVIDENCIA {"cenario": "2b exclusão antes do autosave (UPDATE e INSERT)", "bloqueio": [{"pid": 25047, "app": "c2_6_autosave_upd", "blocking": [25044], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "UPDATE public.inventario_itens SET quantidade_contada=3 WHERE inventario_id='6edbe7c0-86f6-4fac-8424-487caa4247cc';", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1260"}], "blocker_pid": 25044, "blocker_app": "c2_6_exclui"}, {"pid": 25050, "app": "c2_6_autosave_ins", "blocking": [25044], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "INSERT INTO public.inventario_itens(inventario_id,epi_id,quantidade_sistema) VALUES ('6edbe7c0-86f6-4fac-8424-487caa4247", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1260"}], "blocker_pid": 25044, "blocker_app": "c2_6_exclui"}], "sqlstates": {"exclui": null, "upd": null, "ins": "23503"}, "resultado": "UPDATE tardio sem efeito; INSERT tardio rejeitado 23503; sem órfãos"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=8 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=10 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_c3_double_finalize (__main__.InventoryConcurrency.test_c3_double_finalize) ... EVIDENCIA {"cenario": "3 duas finalizações simultâneas", "bloqueio": {"pid": 25068, "app": "c2_6_finaliza2", "blocking": [25065], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.finalizar_inventario('59aa9365-5139-4742-924c-3239ee184e6f','b0000000-0000-0000-0000-000000000001');", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1262"}], "blocker_pid": 25065, "blocker_app": "c2_6_finaliza1"}, "sqlstates": {"f1": null, "f2": "22000"}, "resultado": "segunda rejeitada 22000; um único ajuste (+2)"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_c4_finalize_vs_multiple_delivery (__main__.InventoryConcurrency.test_c4_finalize_vs_multiple_delivery) ... EVIDENCIA {"cenario": "4 finalização x entrega múltipla", "bloqueio": {"pid": 25086, "app": "c2_6_concorrente", "blocking": [25083], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.registrar_entrega_multipla('c0000000-0000-0000-0000-000000000004','[{\"epi_id\":\"d0000000-0000-0000-0000-000", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1266"}], "blocker_pid": 25083, "blocker_app": "c2_6_finaliza"}, "sqlstates": {"finaliza": null, "concorrente": null}, "resultado": "serializado no lock do EPI; estoque 30 -> 34 (ajuste +5, operação -1)"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_c5_finalize_vs_stock_entry (__main__.InventoryConcurrency.test_c5_finalize_vs_stock_entry) ... EVIDENCIA {"cenario": "5 finalização x entrada de estoque", "bloqueio": {"pid": 25103, "app": "c2_6_concorrente", "blocking": [25100], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.registrar_entrada_estoque(p_epi_id => 'd0000000-0000-0000-0000-000000000004', p_quantidade => 4, p_motivo ", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1270"}], "blocker_pid": 25100, "blocker_app": "c2_6_finaliza"}, "sqlstates": {"finaliza": null, "concorrente": null}, "resultado": "serializado no lock do EPI; estoque 49 -> 58 (ajuste +5, operação +4)"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_c6_finalize_vs_edit_delivery (__main__.InventoryConcurrency.test_c6_finalize_vs_edit_delivery) ... EVIDENCIA {"cenario": "6 finalização x edição de entrega", "bloqueio": {"pid": 25120, "app": "c2_6_concorrente", "blocking": [25116], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.editar_entrega('e0000000-0000-0000-0000-000000000001','d0000000-0000-0000-0000-000000000001',3,NULL,'C2.6 ", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1274"}], "blocker_pid": 25116, "blocker_app": "c2_6_finaliza"}, "sqlstates": {"finaliza": null, "concorrente": null}, "resultado": "serializado no lock do EPI; estoque 15 -> 19 (ajuste +5, operação -1)"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+EVIDENCIA {"resumo_log_servidor": {"deadlock_detected": 0, "statement_timeout": 96, "lock_timeout": 0}}
+test_01_item_writes_in_progress (__main__.InventoryFunctional.test_01_item_writes_in_progress) ... ok
+test_02_item_writes_rejected_when_finalized (__main__.InventoryFunctional.test_02_item_writes_rejected_when_finalized) ... ok
+test_03_transfer_between_inventories (__main__.InventoryFunctional.test_03_transfer_between_inventories) ... ok
+test_04_missing_header (__main__.InventoryFunctional.test_04_missing_header) ... ok
+test_05_positive_negative_zero_and_uncounted (__main__.InventoryFunctional.test_05_positive_negative_zero_and_uncounted) ... ok
+test_06_second_finalization_rejected (__main__.InventoryFunctional.test_06_second_finalization_rejected) ... ok
+test_07_delete_in_progress_and_cascade (__main__.InventoryFunctional.test_07_delete_in_progress_and_cascade) ... ok
+test_08_delete_finalized_rejected (__main__.InventoryFunctional.test_08_delete_finalized_rejected) ... ok
+test_09_authorization_by_profile (__main__.InventoryFunctional.test_09_authorization_by_profile) ... ok
+test_10_missing_identity (__main__.InventoryFunctional.test_10_missing_identity) ... ok
+test_11_reapply_patch_idempotent (__main__.InventoryFunctional.test_11_reapply_patch_idempotent) ... ok
+test_12_contracts_and_grants (__main__.InventoryFunctional.test_12_contracts_and_grants) ... ok
+test_13_patch_rejects_wrong_database (__main__.InventoryFunctional.test_13_patch_rejects_wrong_database) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.263s
+
+OK
+ACH02: histórico local registrado antes do patch
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:40: NOTICE:  column "retifica_movimentacao_id" of relation "movimentacoes" already exists, skipping
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:41: NOTICE:  column "eh_compensacao" of relation "movimentacoes" already exists, skipping
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:42: NOTICE:  column "troca_de_movimentacao_id" of relation "movimentacoes" already exists, skipping
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:57: NOTICE:  relation "movimentacoes_cancelamentos" already exists, skipping
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:182: NOTICE:  relation "idx_movimentacoes_retifica_id" already exists, skipping
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:184: NOTICE:  relation "idx_movimentacoes_troca_id" already exists, skipping
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:186: NOTICE:  relation "idx_movimentacoes_compensacao" already exists, skipping
+psql:/dev-server/database/staging/c2_corrections/05_ledger_append_only.sql:187: NOTICE:  relation "idx_mov_canc_mov_id" already exists, skipping
+test_01_authorization_and_allowed_profiles (__main__.Ledger.test_01_authorization_and_allowed_profiles) ... ok
+test_02_active_destination (__main__.Ledger.test_02_active_destination) ... ok
+test_03_missing_destination (__main__.Ledger.test_03_missing_destination) ... ok
+test_04_cancel_atomic_stock_and_audit (__main__.Ledger.test_04_cancel_atomic_stock_and_audit) ... ok
+test_05_orphan_compensation_rolls_back_at_commit (__main__.Ledger.test_05_orphan_compensation_rolls_back_at_commit) ... ok
+test_06_incompatible_compensation_rolls_back (__main__.Ledger.test_06_incompatible_compensation_rolls_back) ... ok
+test_07_lineage_A_B_C (__main__.Ledger.test_07_lineage_A_B_C) ... ok
+test_08_duplicates_fail_without_second_stock_effect (__main__.Ledger.test_08_duplicates_fail_without_second_stock_effect) ... ok
+test_09_insufficient_stock_atomic_rollback (__main__.Ledger.test_09_insufficient_stock_atomic_rollback) ... ok
+test_10_legacy_unlinked_exchange_fail_closed (__main__.Ledger.test_10_legacy_unlinked_exchange_fail_closed) ... ok
+test_11_ledger_and_satellite_immutable_even_for_owner (__main__.Ledger.test_11_ledger_and_satellite_immutable_even_for_owner) ... ok
+test_12_direct_role_writes_denied_including_service (__main__.Ledger.test_12_direct_role_writes_denied_including_service) ... ok
+test_13_historical_rows_unchanged (__main__.Ledger.test_13_historical_rows_unchanged) ... ok
+test_14_matrix_four_physical_types (__main__.Ledger.test_14_matrix_four_physical_types) ... ok
+test_15_matrix_five_neutral_types (__main__.Ledger.test_15_matrix_five_neutral_types) ... ok
+test_16_consumed_stock_cannot_be_reversed (__main__.Ledger.test_16_consumed_stock_cannot_be_reversed) ... ok
+test_17_existing_stock_and_inventory_rpcs_still_work (__main__.Ledger.test_17_existing_stock_and_inventory_rpcs_still_work) ... ok
+test_18_reapply_idempotent_and_drift_rejected (__main__.Ledger.test_18_reapply_idempotent_and_drift_rejected) ... ok
+test_19_bad_lineage_and_reused_exchange (__main__.Ledger.test_19_bad_lineage_and_reused_exchange) ... ok
+test_20_guard_rejects_wrong_local_database (__main__.Ledger.test_20_guard_rejects_wrong_local_database) ... ok
+test_21_edit_then_cancel (__main__.LedgerConcurrency.test_21_edit_then_cancel) ... EVIDENCIA ACH02 {"scenario": "edit then cancel", "blocking": {"pid": 25788, "app": "c2_6_ach02_cancel", "blocking": [25785], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.excluir_entrega(p_mov_id=>'08d89764-c3da-479d-9e84-551d193bc1b7',p_usuario=>'a0000000-0000-0000-0000-00000", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1386"}], "blocker_pid": 25785, "blocker_app": "c2_6_ach02_edit"}, "winner_pid": 25785, "loser_pid": 25788, "loser_sqlstate": "23514"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_22_cancel_then_edit (__main__.LedgerConcurrency.test_22_cancel_then_edit) ... EVIDENCIA ACH02 {"scenario": "cancel then edit", "blocking": {"pid": 25806, "app": "c2_6_ach02_edit", "blocking": [25803], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.editar_entrega(p_mov_id=>'f9395be2-0850-48f4-afe1-194b914dc343',p_epi_id=>'d0200000-0000-0000-0000-0000000", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1389"}], "blocker_pid": 25803, "blocker_app": "c2_6_ach02_cancel"}, "winner_pid": 25803, "loser_pid": 25806, "loser_sqlstate": "23514"}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_23_fifty_real_crossed_transfers (__main__.LedgerConcurrency.test_23_fifty_real_crossed_transfers) ... EVIDENCIA ACH02 {"scenario": "50 crossed transfers", "pids": [25921, 25924, 25927, 25930, 25933, 25936, 25939, 25943, 25946, 25949, 25952, 25955, 25958, 25961, 25964, 25967, 25970, 25973, 25976, 25979, 25982, 25985, 25989, 25992, 25995, 25998, 26001, 26004, 26007, 26010, 26013, 26016, 26019, 26022, 26025, 26028, 26031, 26034, 26038, 26041, 26044, 26047, 26050, 26053, 26056, 26059, 26062, 26065, 26070, 26073], "blocking": {"pid": 25924, "app": "c2_6_ach02_cross_1", "blocking": [25921], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.editar_entrega(p_mov_id=>'53b1fe65-2864-42a6-9b68-c949c9d503b1',p_epi_id=>'d0200000-0000-0000-0000-0000000", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1441"}], "blocker_pid": 25921, "blocker_app": "c2_6_ach02_cross_0"}, "commits": 50, "sqlstates": [], "stock_before": [9933, 9949], "stock_after": [9933, 9949]}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=103 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=104 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=101 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=102 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=99 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=100 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=97 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=98 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=95 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=96 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=93 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=94 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=91 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=92 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=89 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=90 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=87 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=88 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=85 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=86 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=83 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=84 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=81 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=82 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=79 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=80 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=77 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=78 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=75 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=76 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=73 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=74 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=71 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=72 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=69 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=70 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=67 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=68 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=65 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=66 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=63 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=64 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=61 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=62 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=59 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=60 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=57 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=58 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=55 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=56 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=53 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=54 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=51 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=52 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=49 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=50 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=47 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=48 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=45 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=46 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=43 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=44 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=41 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=42 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=39 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=40 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=37 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=38 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=35 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=36 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=33 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=34 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=31 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=32 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=29 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=30 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=27 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=28 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=25 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=26 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=23 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=24 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=21 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=22 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=19 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=20 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=17 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=18 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=15 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=16 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=13 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=14 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=11 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=12 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=8 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=10 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_24_fifty_mixed_cancel_wins (__main__.LedgerConcurrency.test_24_fifty_mixed_cancel_wins) ... EVIDENCIA ACH02 {"scenario": "50 mixed, cancel wins", "pids": [26151, 26154, 26157, 26160, 26163, 26166, 26169, 26172, 26175, 26178, 26181, 26184, 26188, 26191, 26194, 26197, 26200, 26203, 26206, 26209, 26212, 26215, 26218, 26221, 26224, 26227, 26230, 26234, 26237, 26240, 26243, 26246, 26249, 26252, 26255, 26258, 26261, 26264, 26267, 26270, 26273, 26276, 26280, 26283, 26286, 26289, 26292, 26295, 26298, 26302], "blocking": {"pid": 26154, "app": "c2_6_ach02_mixed_cancel_1", "blocking": [26151], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.editar_entrega(p_mov_id=>'35793d4f-e6cb-4b7e-ada8-b091e66c726b',p_epi_id=>'d0200000-0000-0000-0000-0000000", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1492"}], "blocker_pid": 26151, "blocker_app": "c2_6_ach02_mixed_cancel_0"}, "commits": 1, "rejected_23514": 49, "stock_before": 9931, "stock_after": 9933}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=103 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=104 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=101 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=102 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=99 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=100 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=97 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=98 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=95 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=96 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=93 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=94 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=91 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=92 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=89 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=90 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=87 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=88 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=85 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=86 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=83 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=84 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=81 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=82 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=79 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=80 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=77 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=78 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=75 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=76 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=73 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=74 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=71 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=72 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=69 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=70 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=67 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=68 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=65 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=66 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=63 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=64 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=61 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=62 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=59 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=60 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=57 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=58 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=55 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=56 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=53 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=54 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=51 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=52 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=49 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=50 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=47 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=48 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=45 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=46 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=43 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=44 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=41 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=42 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=39 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=40 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=37 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=38 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=35 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=36 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=33 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=34 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=31 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=32 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=29 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=30 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=27 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=28 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=25 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=26 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=23 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=24 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=21 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=22 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=19 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=20 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=17 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=18 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=15 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=16 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=13 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=14 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=11 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=12 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=8 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=10 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_25_fifty_mixed_edit_wins (__main__.LedgerConcurrency.test_25_fifty_mixed_edit_wins) ... EVIDENCIA ACH02 {"scenario": "50 mixed, edit wins", "pids": [26368, 26371, 26374, 26378, 26381, 26384, 26387, 26390, 26393, 26396, 26399, 26402, 26405, 26408, 26411, 26415, 26418, 26421, 26424, 26427, 26430, 26433, 26436, 26439, 26442, 26445, 26449, 26452, 26455, 26458, 26461, 26464, 26467, 26470, 26473, 26476, 26479, 26482, 26486, 26489, 26492, 26495, 26498, 26501, 26504, 26507, 26510, 26513, 26516, 26519], "blocking": {"pid": 26371, "app": "c2_6_ach02_mixed_edit_1", "blocking": [26368], "wait_event_type": "Lock", "wait_event": "transactionid", "state": "active", "query": "SELECT public.editar_entrega(p_mov_id=>'b029c98e-ad88-4f33-b1c7-a07f67ef0266',p_epi_id=>'d0200000-0000-0000-0000-0000000", "locks_waiting": [{"locktype": "transactionid", "mode": "ShareLock", "relation": null, "transactionid": "1543"}], "blocker_pid": 26368, "blocker_app": "c2_6_ach02_mixed_edit_0"}, "commits": 1, "rejected_23514": 49, "stock_before": 9931, "stock_after": 9930}
+ok
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=103 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=104 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=101 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=102 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=99 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=100 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=97 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=98 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=95 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=96 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=93 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=94 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=91 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=92 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=89 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=90 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=87 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=88 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=85 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=86 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=83 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=84 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=81 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=82 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=79 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=80 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=77 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=78 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=75 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=76 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=73 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=74 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=71 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=72 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=69 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=70 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=67 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=68 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=65 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=66 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=63 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=64 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=61 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=62 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=59 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=60 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=57 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=58 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=55 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=56 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=53 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=54 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=51 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=52 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=49 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=50 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=47 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=48 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=45 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=46 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=43 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=44 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=41 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=42 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=39 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=40 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=37 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=38 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=35 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=36 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=33 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=34 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=31 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=32 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=29 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=30 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=27 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=28 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=25 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=26 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=23 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=24 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=21 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=22 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=19 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=20 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=17 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=18 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=15 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=16 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=13 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=14 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=11 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=12 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=8 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=10 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+----------------------------------------------------------------------
+Ran 25 tests in 10.386s
+
+OK
+APROVADO — C2.3–C2.6 e ACH-02L SQL locais; HTTP não homologado; cluster será parado e descartado
+waiting for server to shut down.... done
+server stopped

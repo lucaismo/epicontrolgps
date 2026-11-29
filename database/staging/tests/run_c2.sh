@@ -92,4 +92,11 @@ C2_STAGE=4 python3 "$ROOT/database/staging/tests/test_c2_boundary.py"
 python3 "$ROOT/database/staging/tests/test_c2_definer.py"
 python3 "$ROOT/database/staging/tests/test_c2_identity.py"
 python3 "$ROOT/database/staging/tests/test_c2_inventory.py"
-echo 'APROVADO — Etapas 1, 2, 3 e 4 somente locais; cluster será parado e descartado'
+# ACH-02L só é aplicado DEPOIS de executar integralmente a trilha C2 legada.
+# Snapshot de dados antes do patch comprova preservação histórica; testes C2 que
+# exigem DELETE legado não são reinterpretados como testes do ledger novo.
+python3 "$ROOT/database/staging/tests/test_ach02_ledger.py" --snapshot-before
+"${PSQL[@]}" -q -f "$ROOT/database/staging/c2_corrections/05_ledger_append_only.sql"
+"${PSQL[@]}" -q -f "$ROOT/database/staging/c2_corrections/05_ledger_append_only.sql"
+python3 "$ROOT/database/staging/tests/test_ach02_ledger.py"
+echo 'APROVADO — C2.3–C2.6 e ACH-02L SQL locais; HTTP não homologado; cluster será parado e descartado'
