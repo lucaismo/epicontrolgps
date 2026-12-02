@@ -39,3 +39,10 @@
 - [x] Materializar patch 05 append-only, cancelamentos, retificações e privilégios no staging hermético.
 - [x] Integrar e executar 25 testes ACH-02L aprovados, incluindo três cenários de 50 sessões reais, após 255 execuções C2 aprovadas.
 - [x] Entregar SQL completo e resultados reais com limitações em RESULTS_ACH02L.md, sem acesso à nuvem ou à operação In-Haus.
+
+## Etapa 1 — B10 e B04, exclusivamente local
+- [x] Registrar a rodada anterior às correções: 280 testes no runner C2, 112 + 4 na trilha SaaS, 44 em bun test.
+- [x] B10: ordem global de locks em registrar_entrega_multipla e registrar_entrega_atomica; deadlock da versão anterior reproduzido e eliminado.
+- [x] B04: vínculo troca -> entrega, validação por item-base e proteção contextual das trocas legadas.
+- [x] 28 testes novos aprovados; 308 no runner C2 em três rodadas seguidas; regressões aprovadas; resultados em c2_corrections/etapa1/RESULTS_ETAPA1.md.
+- [ ] Cancelamento conjunto de entrega vinculada a troca: aguarda decisão do Lucas (hoje permanece bloqueado).

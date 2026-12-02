@@ -95,8 +95,13 @@ python3 "$ROOT/database/staging/tests/test_c2_inventory.py"
 # ACH-02L só é aplicado DEPOIS de executar integralmente a trilha C2 legada.
 # Snapshot de dados antes do patch comprova preservação histórica; testes C2 que
 # exigem DELETE legado não são reinterpretados como testes do ledger novo.
+# Etapa 1 (B10): reproduz o deadlock por listas invertidas na versão C2.5, ainda sem o
+# patch 05. As transações são sempre revertidas; só a massa sintética e o estoque dela ficam.
+python3 "$ROOT/database/staging/tests/test_etapa1.py" --deadlock-before
 python3 "$ROOT/database/staging/tests/test_ach02_ledger.py" --snapshot-before
 "${PSQL[@]}" -q -f "$ROOT/database/staging/c2_corrections/05_ledger_append_only.sql"
 "${PSQL[@]}" -q -f "$ROOT/database/staging/c2_corrections/05_ledger_append_only.sql"
 python3 "$ROOT/database/staging/tests/test_ach02_ledger.py"
-echo 'APROVADO — C2.3–C2.6 e ACH-02L SQL locais; HTTP não homologado; cluster será parado e descartado'
+# Etapa 1 (B10 + B04): concorrência da entrega múltipla e vínculo troca -> entrega.
+python3 "$ROOT/database/staging/tests/test_etapa1.py"
+echo 'APROVADO — C2.3–C2.6, ACH-02L e Etapa 1 SQL locais; HTTP não homologado; cluster será parado e descartado'

@@ -225,6 +225,25 @@ LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
     WHEN 'ajuste_saida' THEN 'ajuste_entrada' ELSE NULL END::public.movimentacao_tipo
 $$;
 
+-- Etapa 1 / B04: item-base = nome do EPI sem o sufixo de tamanho ("Camisa M" -> "camisa").
+-- Fonte única da regra usada pela troca automática e pela validação do vínculo.
+CREATE OR REPLACE FUNCTION public.ach02_item_base(p_nome text, p_tamanho text) RETURNS text
+LANGUAGE sql IMMUTABLE SET search_path=pg_catalog,pg_temp AS $$
+  SELECT lower(trim(CASE WHEN coalesce(trim(p_tamanho),'') <> '' AND lower(p_nome) LIKE '% ' || lower(trim(p_tamanho))
+    THEN left(p_nome, length(p_nome) - length(trim(p_tamanho))) ELSE p_nome END))
+$$;
+
+-- Etapa 1: posse vigente (ignora eventos cancelados e compensações) de um EPI por colaborador.
+CREATE OR REPLACE FUNCTION public.ach02_saldo_posse(p_colaborador_id uuid, p_epi_id uuid) RETURNS bigint
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+  SELECT COALESCE(SUM(CASE WHEN m.tipo::text='entrega' THEN m.quantidade
+      WHEN m.tipo::text IN ('troca','devolucao_normal','avariado','descarte','perda','roubo') THEN -m.quantidade
+      ELSE 0 END),0)::bigint
+  FROM public.movimentacoes m
+  WHERE m.colaborador_id=p_colaborador_id AND m.epi_id=p_epi_id AND NOT m.eh_compensacao
+    AND NOT EXISTS (SELECT 1 FROM public.movimentacoes_cancelamentos c WHERE c.movimentacao_id=m.id)
+$$;
+
 -- Validação imediata de estrutura de novos eventos, sem mutar registros antigos.
 CREATE OR REPLACE FUNCTION public.ach02_validar_evento() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
@@ -254,11 +273,26 @@ BEGIN
   IF NEW.troca_de_movimentacao_id IS NOT NULL THEN
     SELECT * INTO troca FROM public.movimentacoes WHERE id=NEW.troca_de_movimentacao_id;
     IF NOT FOUND OR troca.tipo<>'troca' OR troca.eh_compensacao OR NEW.tipo<>'entrega'
-      OR troca.colaborador_id IS DISTINCT FROM NEW.colaborador_id OR troca.epi_id IS DISTINCT FROM NEW.epi_id
+      OR NEW.id=troca.id OR troca.colaborador_id IS NULL
+      OR troca.colaborador_id IS DISTINCT FROM NEW.colaborador_id
       OR EXISTS (SELECT 1 FROM public.movimentacoes_cancelamentos WHERE movimentacao_id=troca.id)
       OR EXISTS (SELECT 1 FROM public.movimentacoes m WHERE m.troca_de_movimentacao_id=troca.id
         AND NOT EXISTS (SELECT 1 FROM public.movimentacoes_cancelamentos c WHERE c.movimentacao_id=m.id)) THEN
       RAISE EXCEPTION 'Vínculo de troca inválido ou já utilizado' USING ERRCODE='23514';
+    END IF;
+    -- Etapa 1 / B04. Vínculo novo (não herdado por retificação): a baixa e a entrega
+    -- pertencem à mesma operação e ao mesmo item-base. O EPI pode ser outro registro
+    -- (ex.: outro tamanho). Em retificações o vínculo, o EPI e o colaborador são
+    -- herdados do evento pai (validado acima).
+    IF NEW.retifica_movimentacao_id IS NULL THEN
+      IF troca.data_movimentacao IS DISTINCT FROM NEW.data_movimentacao THEN
+        RAISE EXCEPTION 'Troca e entrega vinculadas devem pertencer à mesma operação' USING ERRCODE='23514';
+      END IF;
+      IF (SELECT public.ach02_item_base(e.nome,e.tamanho) FROM public.epis e WHERE e.id=troca.epi_id)
+         IS DISTINCT FROM
+         (SELECT public.ach02_item_base(e.nome,e.tamanho) FROM public.epis e WHERE e.id=NEW.epi_id) THEN
+        RAISE EXCEPTION 'Troca vinculada exige EPIs do mesmo item' USING ERRCODE='23514';
+      END IF;
     END IF;
   END IF;
   RETURN NEW;
@@ -311,7 +345,7 @@ END $$;
 -- Helper não exposto: chamado após colaboradores e EPIs ordenados e evento travado.
 CREATE OR REPLACE FUNCTION public.ach02_exigir_folha(p_id uuid) RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
-DECLARE orig public.movimentacoes%ROWTYPE;
+DECLARE orig public.movimentacoes%ROWTYPE; amb uuid;
 BEGIN
   SELECT * INTO orig FROM public.movimentacoes WHERE id=p_id;
   IF NOT FOUND OR orig.tipo<>'entrega' OR orig.eh_compensacao OR orig.colaborador_id IS NULL THEN
@@ -321,11 +355,29 @@ BEGIN
     OR EXISTS (SELECT 1 FROM public.movimentacoes WHERE retifica_movimentacao_id=p_id) THEN
     RAISE EXCEPTION 'Entrega cancelada/intermediária; opere na folha ativa' USING ERRCODE='23514';
   END IF;
-  -- Ausência de prova não é prova de ausência: qualquer troca sem vínculo estrutural
-  -- do colaborador bloqueia a operação. Não se associa por timestamp/motivo/EPI.
-  IF EXISTS (SELECT 1 FROM public.movimentacoes t WHERE t.colaborador_id=orig.colaborador_id AND t.tipo='troca'
-    AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.troca_de_movimentacao_id=t.id)) THEN
-    RAISE EXCEPTION 'Troca sem vínculo inequívoco: conciliação necessária' USING ERRCODE='P0002';
+  -- Etapa 1 / B04: proteção contextual. Nenhum vínculo é inferido nem gravado; uma troca
+  -- vigente sem vínculo estrutural só bloqueia a entrega (ou um ancestral dela na cadeia
+  -- de retificação) com a qual pode estar relacionada:
+  --   (a) mesma data/hora do mesmo colaborador: a entrega pode ser a metade nova da troca;
+  --   (b) mesmo EPI do mesmo colaborador, com troca na mesma data ou posterior: a troca
+  --       pode ter baixado justamente esta entrega.
+  -- As demais entregas do colaborador não são afetadas.
+  WITH RECURSIVE cadeia AS (
+    SELECT m.id,m.colaborador_id,m.epi_id,m.data_movimentacao,m.retifica_movimentacao_id
+      FROM public.movimentacoes m WHERE m.id=p_id
+    UNION ALL
+    SELECT a.id,a.colaborador_id,a.epi_id,a.data_movimentacao,a.retifica_movimentacao_id
+      FROM cadeia k JOIN public.movimentacoes a ON a.id=k.retifica_movimentacao_id)
+  SELECT t.id INTO amb FROM public.movimentacoes t JOIN cadeia k ON k.colaborador_id=t.colaborador_id
+    AND (t.data_movimentacao=k.data_movimentacao
+      OR (t.epi_id=k.epi_id AND t.data_movimentacao>=k.data_movimentacao))
+  WHERE t.tipo='troca' AND NOT t.eh_compensacao
+    AND NOT EXISTS (SELECT 1 FROM public.movimentacoes_cancelamentos c WHERE c.movimentacao_id=t.id)
+    AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.troca_de_movimentacao_id=t.id)
+  ORDER BY t.data_movimentacao,t.id LIMIT 1;
+  IF FOUND THEN
+    RAISE EXCEPTION 'Troca sem vínculo inequívoco (%) relacionada a esta entrega: conciliação necessária',amb
+      USING ERRCODE='P0002';
   END IF;
 END $$;
 
@@ -386,6 +438,11 @@ BEGIN
   IF orig.troca_de_movimentacao_id IS NOT NULL AND (dest<>orig.colaborador_id OR p_epi_id<>orig.epi_id) THEN
     RAISE EXCEPTION 'Vínculo de troca deve ser preservado' USING ERRCODE='23514';
   END IF;
+  -- Etapa 1: a posse desta entrega pode já ter sido baixada por evento posterior.
+  IF public.ach02_saldo_posse(orig.colaborador_id,orig.epi_id)-orig.quantidade
+     +(CASE WHEN dest=orig.colaborador_id AND p_epi_id=orig.epi_id THEN p_quantidade ELSE 0 END)<0 THEN
+    RAISE EXCEPTION 'Posse desta entrega já baixada por evento posterior; retificação bloqueada' USING ERRCODE='23514';
+  END IF;
   INSERT INTO public.movimentacoes(tipo,epi_id,colaborador_id,quantidade,motivo,usuario_responsavel,eh_compensacao)
     VALUES('ajuste_entrada',orig.epi_id,orig.colaborador_id,orig.quantidade,'Estorno de retificação ACH-02L',uid,true) RETURNING id INTO comp;
   INSERT INTO public.movimentacoes_cancelamentos(movimentacao_id,natureza,compensacao_mov_id,motivo,cancelado_por)
@@ -420,11 +477,188 @@ BEGIN
     (SELECT 1 FROM public.movimentacoes WHERE troca_de_movimentacao_id=orig.id) THEN
     RAISE EXCEPTION 'Cancelamento de entrega vinculada exige conciliação' USING ERRCODE='23514';
   END IF;
+  -- Etapa 1: a posse desta entrega pode já ter sido baixada por evento posterior.
+  IF public.ach02_saldo_posse(orig.colaborador_id,orig.epi_id)<orig.quantidade THEN
+    RAISE EXCEPTION 'Posse desta entrega já baixada por evento posterior; cancelamento bloqueado' USING ERRCODE='23514';
+  END IF;
   INSERT INTO public.movimentacoes(tipo,epi_id,colaborador_id,quantidade,motivo,usuario_responsavel,eh_compensacao)
     VALUES('ajuste_entrada',orig.epi_id,orig.colaborador_id,orig.quantidade,'Estorno de cancelamento ACH-02L',uid,true) RETURNING id INTO comp;
   INSERT INTO public.movimentacoes_cancelamentos(movimentacao_id,natureza,compensacao_mov_id,motivo,cancelado_por)
     VALUES(orig.id,'com_estorno',comp,'Cancelamento de entrega',uid);
 END $$;
+
+-- Etapa 1 / B10 + B04. Ordem global de locks, igual à de editar_entrega/excluir_entrega:
+--   colaborador(es) FOR UPDATE (UUID ASC) -> EPIs FOR UPDATE (UUID ASC) -> eventos.
+-- finalizar_inventario usa cabeçalho -> EPIs (UUID ASC) e nunca trava colaborador;
+-- o trigger de estoque só re-trava um EPI já travado pela mesma transação.
+-- Contrato, owner, ACL e search_path preservados (CREATE OR REPLACE).
+CREATE OR REPLACE FUNCTION public.registrar_entrega_multipla(p_colaborador_id uuid, p_itens jsonb, p_observacao text, p_data_movimentacao timestamp with time zone, p_usuario uuid)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  item jsonb;
+  v_epi_id uuid;
+  v_qtd integer;
+  v_cat text;
+  v_nome text;
+  v_item text;
+  v_obs text;
+  prev RECORD;
+  r RECORD;
+  n integer := 0;
+  v_usuario uuid := auth.uid();
+  v_epis uuid[];
+  v_travados uuid[] := ARRAY[]::uuid[];
+  v_troca_id uuid;
+BEGIN
+  -- C2.5: autoria derivada exclusivamente da sessão; p_usuario é mantido
+  -- apenas por compatibilidade de contrato e não é lido.
+  IF v_usuario IS NULL THEN
+    RAISE EXCEPTION 'Sessão sem usuário autenticado.' USING ERRCODE = '42501';
+  END IF;
+  IF NOT (app_auth.has_role(v_usuario, 'admin') OR app_auth.has_role(v_usuario, 'tecnico') OR app_auth.has_role(v_usuario, 'almoxarife')) THEN
+    RAISE EXCEPTION 'Perfil sem permissão para registrar entregas.' USING ERRCODE = '42501';
+  END IF;
+  IF jsonb_array_length(p_itens) < 1 OR jsonb_array_length(p_itens) > 5 THEN
+    RAISE EXCEPTION 'Informe de 1 a 5 EPIs por operação.';
+  END IF;
+
+  -- B10 (1): serializa as operações do mesmo colaborador; a posse lida a seguir é estável.
+  PERFORM 1 FROM public.colaboradores c WHERE c.id = p_colaborador_id FOR UPDATE;
+
+  -- B10 (2): todos os EPIs que esta operação pode tocar = itens do pedido + EPIs em posse
+  -- vigente do colaborador (únicos candidatos à substituição automática).
+  SELECT array_agg(DISTINCT s.x) INTO v_epis FROM (
+    SELECT (i->>'epi_id')::uuid AS x FROM jsonb_array_elements(p_itens) i
+    UNION
+    SELECT m.epi_id FROM public.movimentacoes m
+     WHERE m.colaborador_id = p_colaborador_id AND NOT m.eh_compensacao
+       AND NOT EXISTS (SELECT 1 FROM public.movimentacoes_cancelamentos c WHERE c.movimentacao_id = m.id)
+     GROUP BY m.epi_id
+    HAVING SUM(CASE WHEN m.tipo = 'entrega' THEN m.quantidade
+                    WHEN m.tipo IN ('troca','devolucao_normal','avariado','descarte','perda','roubo') THEN -m.quantidade
+                    ELSE 0 END) > 0
+  ) s WHERE s.x IS NOT NULL;
+
+  -- B10 (3): locks de EPI em ordem determinística de UUID, antes de qualquer movimentação.
+  FOR r IN SELECT e.id FROM public.epis e WHERE e.id = ANY(v_epis) ORDER BY e.id FOR UPDATE LOOP
+    v_travados := v_travados || r.id;
+  END LOOP;
+
+  FOR item IN SELECT * FROM jsonb_array_elements(p_itens) LOOP
+    v_epi_id := (item->>'epi_id')::uuid;
+    v_qtd := (item->>'quantidade')::integer;
+    IF v_qtd IS NULL OR v_qtd < 1 THEN RAISE EXCEPTION 'Quantidade inválida.'; END IF;
+
+    -- item-base = nome do EPI sem o sufixo de tamanho (ex.: "Camisa M" -> "camisa")
+    SELECT e.categoria, e.nome, public.ach02_item_base(e.nome, e.tamanho)
+      INTO v_cat, v_nome, v_item
+      FROM public.epis e WHERE e.id = v_epi_id;
+    IF v_nome IS NULL THEN RAISE EXCEPTION 'EPI não encontrado.'; END IF;
+
+    -- EPI do MESMO ITEM (qualquer tamanho) com saldo vigente em posse do colaborador;
+    -- categoria não é critério. Eventos cancelados e compensações não contam como posse.
+    SELECT s.epi_id, s.saldo, s.epi_nome INTO prev
+      FROM (
+        SELECT m.epi_id, e.nome AS epi_nome,
+               SUM(CASE WHEN m.tipo = 'entrega' THEN m.quantidade
+                        WHEN m.tipo IN ('troca','devolucao_normal','avariado','descarte','perda','roubo') THEN -m.quantidade
+                        ELSE 0 END) AS saldo,
+               MAX(m.data_movimentacao) FILTER (WHERE m.tipo = 'entrega') AS ultima
+          FROM public.movimentacoes m
+          JOIN public.epis e ON e.id = m.epi_id
+         WHERE m.colaborador_id = p_colaborador_id
+           AND NOT m.eh_compensacao
+           AND NOT EXISTS (SELECT 1 FROM public.movimentacoes_cancelamentos c WHERE c.movimentacao_id = m.id)
+           AND public.ach02_item_base(e.nome, e.tamanho) = v_item
+         GROUP BY m.epi_id, e.nome
+      ) s
+     WHERE s.saldo > 0
+     ORDER BY s.ultima DESC NULLS LAST
+     LIMIT 1;
+
+    v_obs := p_observacao;
+    v_troca_id := NULL;
+
+    IF FOUND THEN
+      -- Nunca travar um EPI fora da ordem: se a posse mudou após o pré-lock, falha e repete.
+      IF NOT (prev.epi_id = ANY(v_travados)) THEN
+        RAISE EXCEPTION 'Posse alterada durante a operação; repita a entrega.' USING ERRCODE = '40001';
+      END IF;
+      -- B04: o UUID da baixa do EPI anterior é capturado e gravado na nova entrega.
+      INSERT INTO public.movimentacoes (tipo, epi_id, colaborador_id, quantidade, motivo, observacao, usuario_responsavel, data_movimentacao)
+      VALUES ('troca', prev.epi_id, p_colaborador_id, LEAST(v_qtd, prev.saldo)::integer,
+              'Substituição automática por nova entrega',
+              'EPI anterior (' || prev.epi_nome || ') substituído por ' || v_nome,
+              v_usuario, p_data_movimentacao)
+      RETURNING id INTO v_troca_id;
+    ELSIF EXISTS (
+      -- sinaliza: há outro item da mesma categoria em posse, mas NÃO foi baixado
+      SELECT 1 FROM public.movimentacoes m JOIN public.epis e ON e.id = m.epi_id
+       WHERE m.colaborador_id = p_colaborador_id AND e.categoria = v_cat AND m.epi_id <> v_epi_id
+         AND NOT m.eh_compensacao
+         AND NOT EXISTS (SELECT 1 FROM public.movimentacoes_cancelamentos c WHERE c.movimentacao_id = m.id)
+       GROUP BY m.epi_id
+      HAVING SUM(CASE WHEN m.tipo = 'entrega' THEN m.quantidade
+                      WHEN m.tipo IN ('troca','devolucao_normal','avariado','descarte','perda','roubo') THEN -m.quantidade
+                      ELSE 0 END) > 0
+    ) THEN
+      v_obs := trim(coalesce(p_observacao,'') || ' [Inconsistência de troca: nenhum "' || v_nome
+               || '" equivalente em posse; outro item da mesma categoria não foi baixado]');
+    END IF;
+
+    -- Sem substituição automática o vínculo permanece NULL.
+    INSERT INTO public.movimentacoes (tipo, epi_id, colaborador_id, quantidade, observacao, usuario_responsavel, data_movimentacao, troca_de_movimentacao_id)
+    VALUES ('entrega', v_epi_id, p_colaborador_id, v_qtd, v_obs, v_usuario, p_data_movimentacao, v_troca_id);
+
+    n := n + 1;
+  END LOOP;
+
+  RETURN n;
+END;
+$function$;
+
+-- Mesma ordem de locks no caminho legado (EXECUTE já revogado de authenticated/anon na C2.3).
+-- Somente os dois pré-locks são acrescentados; regras, autoria e contrato não mudam.
+CREATE OR REPLACE FUNCTION public.registrar_entrega_atomica(
+  p_colaborador_id uuid,
+  p_epi_id uuid,
+  p_quantidade integer,
+  p_observacao text,
+  p_data_movimentacao timestamptz,
+  p_usuario uuid,
+  p_dev_tipo text,
+  p_dev_epi_id uuid,
+  p_dev_quantidade integer,
+  p_dev_motivo text,
+  p_dev_observacao text
+) RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $$
+BEGIN
+  PERFORM 1 FROM public.colaboradores c WHERE c.id = p_colaborador_id FOR UPDATE;
+  PERFORM 1 FROM public.epis e
+   WHERE e.id = p_epi_id
+      OR (p_dev_tipo IS NOT NULL AND p_dev_tipo <> '' AND p_dev_tipo <> 'nenhuma' AND e.id = p_dev_epi_id)
+   ORDER BY e.id FOR UPDATE;
+
+  -- registra devolução primeiro, se houver. Tudo dentro da mesma transação:
+  -- se a entrega falhar, ROLLBACK desfaz também a devolução.
+  IF p_dev_tipo IS NOT NULL AND p_dev_tipo <> '' AND p_dev_tipo <> 'nenhuma' THEN
+    INSERT INTO public.movimentacoes (tipo, epi_id, colaborador_id, quantidade, motivo, observacao, usuario_responsavel, data_movimentacao)
+    VALUES (p_dev_tipo::public.movimentacao_tipo, p_dev_epi_id, p_colaborador_id, p_dev_quantidade,
+            p_dev_motivo, p_dev_observacao, p_usuario, p_data_movimentacao);
+  END IF;
+
+  INSERT INTO public.movimentacoes (tipo, epi_id, colaborador_id, quantidade, observacao, usuario_responsavel, data_movimentacao)
+  VALUES ('entrega', p_epi_id, p_colaborador_id, p_quantidade, p_observacao, p_usuario, p_data_movimentacao);
+END;
+$$;
 
 -- Criar triggers apenas quando ausentes; reexecução rejeita definições divergentes.
 DO $$
