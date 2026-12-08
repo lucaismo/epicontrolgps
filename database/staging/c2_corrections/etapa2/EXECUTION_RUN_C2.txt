@@ -1,0 +1,15 @@
+33:Ran 20 tests in 0.431s
+85:Ran 45 tests in 1.685s
+98:Ran 5 tests in 0.128s
+124:Ran 12 tests in 0.288s
+136:Ran 5 tests in 0.131s
+170:Ran 20 tests in 0.432s
+220:Ran 45 tests in 1.842s
+247:Ran 20 tests in 0.445s
+297:Ran 45 tests in 1.919s
+310:Ran 5 tests in 0.155s
+336:Ran 12 tests in 0.306s
+473:Ran 21 tests in 1.042s
+1443:Ran 25 tests in 3.383s
+1916:Ran 28 tests in 4.378s
+1919:APROVADO — C2.3–C2.6, ACH-02L e Etapa 1 SQL locais; HTTP não homologado; cluster será parado e descartado

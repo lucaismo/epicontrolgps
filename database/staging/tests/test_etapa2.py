@@ -98,7 +98,7 @@ class E2Consolidation(unittest.TestCase):
             self.assertEqual(val(f"SELECT has_function_privilege('{role}','{ATOMIC}','EXECUTE')"), 'f', role)
         internal = rows("""SELECT p.oid::regprocedure::text AS f FROM pg_proc p WHERE p.pronamespace='public'::regnamespace
           AND (p.proname LIKE 'ach02\\_%' OR p.proname='trg_validar_inventario_item_status')""")
-        self.assertEqual(len(internal), 10, internal)
+        self.assertEqual(len(internal), 9, internal)
         for i in internal:
             for role in REST:
                 self.assertEqual(val(f"SELECT has_function_privilege('{role}','{i['f']}','EXECUTE')"), 'f', (role, i['f']))
@@ -109,7 +109,7 @@ class E2Consolidation(unittest.TestCase):
           FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND (p.proname LIKE 'ach02\\_%' OR p.proname IN
             ('editar_entrega','excluir_entrega','registrar_entrega_multipla','registrar_entrega_atomica',
              'registrar_entrada_estoque','finalizar_inventario','excluir_inventario','trg_validar_inventario_item_status'))""")
-        self.assertEqual(len(fns), 17, [f['proname'] for f in fns])
+        self.assertEqual(len(fns), 16, [f['proname'] for f in fns])
         for f in fns:
             self.assertEqual(f['owner'], f['tbl_owner'], f['proname'])
             self.assertTrue(f['proconfig'] and len(f['proconfig']) == 1 and f['proconfig'][0].startswith('search_path='), f)

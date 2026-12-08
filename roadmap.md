@@ -45,4 +45,10 @@
 - [x] B10: ordem global de locks em registrar_entrega_multipla e registrar_entrega_atomica; deadlock da versão anterior reproduzido e eliminado.
 - [x] B04: vínculo troca -> entrega, validação por item-base e proteção contextual das trocas legadas.
 - [x] 28 testes novos aprovados; 308 no runner C2 em três rodadas seguidas; regressões aprovadas; resultados em c2_corrections/etapa1/RESULTS_ETAPA1.md.
-- [ ] Cancelamento conjunto de entrega vinculada a troca: aguarda decisão do Lucas (hoje permanece bloqueado).
+- [x] Cancelamento de entrega vinculada a troca: decisão do Lucas — permanece bloqueado.
+
+## Etapa 2 — consolidação em migration oficial, exclusivamente local
+- [x] Análise de dependências entre patches 01–05 e migrations oficiais.
+- [x] Migration consolidada em database/migration_oficial, sem aplicação remota.
+- [x] Validação local: schema idêntico ao staging; 65 testes sobre a consolidada em três rodadas; 308 no run_c2.sh; resultados em c2_corrections/etapa2/RESULTS_ETAPA2.md.
+- [ ] Aplicação em ambiente remoto e adaptação das telas: aguardam autorização expressa do Lucas.

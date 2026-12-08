@@ -6,6 +6,8 @@ set -euo pipefail
 if [[ "${C2_HERMETIC:-}" != 1 ]]; then
   exec env -i PATH="$PATH" HOME=/tmp C2_HERMETIC=1 /bin/bash "${BASH_SOURCE[0]}" "$@"
 fi
+# Binários reais do PostgreSQL primeiro no PATH: via symlink (/usr/bin) o servidor não acha $libdir.
+PATH="$(dirname "$(readlink -f "$(command -v initdb)")"):$PATH"; export PATH
 unset PGHOST PGHOSTADDR PGPORT PGDATABASE PGUSER PGPASSWORD PGPASSFILE PGSERVICE PGSERVICEFILE PGOPTIONS
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 readonly DIR=/tmp/epi-c2-pg PORT=55433 DB=epi_c2_staging USER=lovable
