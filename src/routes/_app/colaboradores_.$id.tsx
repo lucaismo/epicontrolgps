@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { useAuth, canMovimentar } from "@/lib/auth";
 import { ITENS_TAMANHO, TAMANHOS_PRINCIPAIS, TIPO_GRUPO, TIPO_LABEL, norm } from "@/lib/consumo";
 import { sanitizeText } from "@/lib/sanitize";
+import { buscarMovimentacoesColaborador, calcularPosse, type ClienteLeitura } from "@/lib/movimentacoes-vigentes";
 
 export const Route = createFileRoute("/_app/colaboradores_/$id")({
   component: FichaColab,
@@ -48,45 +49,14 @@ function FichaColab() {
     return [...tamanhosRaw].sort((a, b) => ordem(a.item) - ordem(b.item));
   }, [tamanhosRaw]);
 
-  const { data: movs = [] } = useQuery({
+  const { data: movs = [], isPending: carregandoMovs, isError: falhaMovs, refetch: recarregarMovs } = useQuery({
     queryKey: ["colab-movs", id],
-    queryFn: async () => {
-      const all: any[] = [];
-      for (let from = 0; ; from += 1000) {
-        const { data, error } = await supabase.from("movimentacoes")
-          .select("id,tipo,quantidade,motivo,observacao,data_movimentacao,usuario_responsavel,epi_id,epis(nome,categoria,tamanho,modelo)")
-          .eq("colaborador_id", id)
-          .order("data_movimentacao", { ascending: false })
-          .range(from, from + 999);
-        if (error) throw error;
-        all.push(...(data ?? []));
-        if (!data || data.length < 1000) break;
-      }
-      const ids = Array.from(new Set(all.map((m) => m.usuario_responsavel).filter(Boolean))) as string[];
-      const nomes = new Map<string, string>();
-      if (ids.length) {
-        const { data } = await supabase.rpc("nomes_responsaveis", { p_ids: ids });
-        (data ?? []).forEach((p: any) => nomes.set(p.id, p.nome));
-      }
-      return all.map((m) => ({ ...m, responsavel: m.usuario_responsavel ? nomes.get(m.usuario_responsavel) ?? "—" : "—" }));
-    },
+    queryFn: () => buscarMovimentacoesColaborador(supabase as unknown as ClienteLeitura, id),
   });
 
-  // EPIs em posse = saldo por EPI a partir das movimentações reais do colaborador:
+  // EPIs em posse = saldo por EPI a partir das movimentações vigentes do colaborador:
   //   + entrega   − troca/devolução/avaria/descarte/perda/roubo (saída do EPI anterior)
-  const emPosse = useMemo(() => {
-    const SAIDA_POSSE = new Set(["troca", "devolucao_normal", "avariado", "descarte", "perda", "roubo"]);
-    const porEpi = new Map<string, { epi_id: string; epis: any; saldo: number; ultima: string }>();
-    for (const m of movs) {
-      const sinal = m.tipo === "entrega" ? 1 : SAIDA_POSSE.has(m.tipo) ? -1 : 0;
-      if (!sinal) continue;
-      const cur = porEpi.get(m.epi_id) ?? { epi_id: m.epi_id, epis: m.epis, saldo: 0, ultima: "" };
-      cur.saldo += sinal * Number(m.quantidade ?? 0);
-      if (m.tipo === "entrega" && m.data_movimentacao > cur.ultima) cur.ultima = m.data_movimentacao;
-      porEpi.set(m.epi_id, cur);
-    }
-    return Array.from(porEpi.values()).filter((p) => p.saldo > 0).sort((a, b) => b.ultima.localeCompare(a.ultima));
-  }, [movs]);
+  const emPosse = useMemo(() => calcularPosse(movs), [movs]);
 
   // Turno histórico: reconstruído pelas alterações de turno registradas na auditoria (visível a admins).
   const { data: mudTurno = [] } = useQuery({
@@ -199,7 +169,7 @@ function FichaColab() {
         <Card className="p-5 space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">EPIs atualmente em posse</h2>
           <p className="text-xs text-muted-foreground">Saldo por EPI: entregas menos trocas, devoluções, avarias, descartes, perdas e roubos registrados.</p>
-          {emPosse.length === 0 && <p className="text-sm text-muted-foreground">Nenhum EPI entregue.</p>}
+          {emPosse.length === 0 && <p className="text-sm text-muted-foreground">{falhaMovs ? "Não foi possível calcular a posse." : carregandoMovs ? "Carregando…" : "Nenhum EPI em posse."}</p>}
           <ul className="divide-y">
             {emPosse.map((p) => (
               <li key={p.epi_id} className="py-2 flex items-center justify-between gap-3">
@@ -247,7 +217,9 @@ function FichaColab() {
                   <td className="text-xs">{[m.motivo, m.observacao].filter(Boolean).join(" · ") || "—"}</td>
                 </tr>
               ))}
-              {movs.length === 0 && <tr><td colSpan={8} className="text-center py-10 text-muted-foreground">Sem movimentações registradas.</td></tr>}
+              {movs.length === 0 && <tr><td colSpan={8} className="text-center py-10 text-muted-foreground">{falhaMovs
+                ? <>Não foi possível carregar o histórico. <Button variant="link" className="h-auto p-0" onClick={() => recarregarMovs()}>Tentar novamente</Button></>
+                : carregandoMovs ? "Carregando…" : "Sem movimentações registradas."}</td></tr>}
             </tbody>
           </table>
         </div>

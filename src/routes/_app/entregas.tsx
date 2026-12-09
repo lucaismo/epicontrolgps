@@ -14,6 +14,7 @@ import { PackageCheck, Trash2, Pencil, Plus, X, ChevronLeft, ChevronRight, Searc
 import { useAuth, canMovimentar } from "@/lib/auth";
 import { toast } from "sonner";
 import { sanitizeText } from "@/lib/sanitize";
+import { buscarEntregasPagina, type ClienteLeitura } from "@/lib/movimentacoes-vigentes";
 
 export const Route = createFileRoute("/_app/entregas")({ component: EntregasPage });
 
@@ -64,48 +65,9 @@ function EntregasPage() {
     });
     return arr.sort((a, b) => Number(b._match) - Number(a._match));
   }, [epis, tamanhosColab]);
-  const { data: entregasPage } = useQuery({
+  const { data: entregasPage, isPending: carregando, isError: falhou, refetch: recarregar } = useQuery({
     queryKey: ["ultimas-entregas", page, termo],
-    queryFn: async () => {
-      const from = page * PAGE_SIZE;
-      const to = from + PAGE_SIZE - 1;
-      let q = supabase.from("movimentacoes")
-        .select("*, epis(nome,codigo_produto), colaboradores(nome,matricula,turno)", { count: "exact" })
-        .eq("tipo", "entrega");
-      if (termo) {
-        // Busca por colaborador (nome/matrícula) ou EPI (nome/código): resolve os ids e filtra a listagem paginada.
-        const like = `%${termo.replace(/[%,()]/g, " ")}%`;
-        const [cn, cm, en, ec] = await Promise.all([
-          supabase.from("colaboradores").select("id").ilike("nome", like),
-          supabase.from("colaboradores").select("id").ilike("matricula", like),
-          supabase.from("epis").select("id").ilike("nome", like),
-          supabase.from("epis").select("id").ilike("codigo_produto", like),
-        ]);
-        const cIds = Array.from(new Set([...(cn.data ?? []), ...(cm.data ?? [])].map((r: any) => r.id)));
-        const eIds = Array.from(new Set([...(en.data ?? []), ...(ec.data ?? [])].map((r: any) => r.id)));
-        if (!cIds.length && !eIds.length) return { rows: [], total: 0 };
-        const conds = [cIds.length ? `colaborador_id.in.(${cIds.join(",")})` : "", eIds.length ? `epi_id.in.(${eIds.join(",")})` : ""].filter(Boolean);
-        q = q.or(conds.join(","));
-      }
-      const { data: ents, count } = await q
-        .order("data_movimentacao", { ascending: false })
-        .range(from, to);
-      const entregas = ents ?? [];
-      if (entregas.length === 0) return { rows: [], total: count ?? 0 };
-      const userIds = Array.from(new Set(entregas.map((e: any) => e.usuario_responsavel).filter(Boolean)));
-      const profsRes = userIds.length
-        ? await supabase.rpc("nomes_responsaveis", { p_ids: userIds as string[] })
-        : { data: [] as any[] };
-      const mapProf = new Map<string, any>();
-      (profsRes.data ?? []).forEach((p: any) => mapProf.set(p.id, p));
-      return {
-        rows: entregas.map((e: any) => ({
-          ...e,
-          responsavel: e.usuario_responsavel ? mapProf.get(e.usuario_responsavel) ?? null : null,
-        })),
-        total: count ?? entregas.length,
-      };
-    },
+    queryFn: () => buscarEntregasPagina(supabase as unknown as ClienteLeitura, { page, pageSize: PAGE_SIZE, termo }),
   });
   const ultimas = entregasPage?.rows ?? [];
   const total = entregasPage?.total ?? 0;
@@ -290,7 +252,9 @@ function EntregasPage() {
               )}
             </li>
           ))}
-          {ultimas.length === 0 && <li className="text-center py-10 text-muted-foreground text-sm">{termo ? `Nenhuma entrega encontrada para "${termo}".` : "Nenhuma entrega registrada ainda."}</li>}
+          {ultimas.length === 0 && <li className="text-center py-10 text-muted-foreground text-sm">{falhou
+            ? <>Não foi possível carregar as entregas. <Button variant="link" className="h-auto p-0" onClick={() => recarregar()}>Tentar novamente</Button></>
+            : carregando ? "Carregando…" : termo ? `Nenhuma entrega encontrada para "${termo}".` : "Nenhuma entrega registrada ainda."}</li>}
         </ul>
         <div className="overflow-x-auto hidden md:block">
           <table className="w-full text-sm">
@@ -339,7 +303,9 @@ function EntregasPage() {
                   </tr>
                 );
               })}
-              {ultimas.length === 0 && <tr><td colSpan={role === "admin" ? 8 : 7} className="text-center py-10 text-muted-foreground">{termo ? `Nenhuma entrega encontrada para "${termo}".` : "Nenhuma entrega registrada ainda."}</td></tr>}
+              {ultimas.length === 0 && <tr><td colSpan={role === "admin" ? 8 : 7} className="text-center py-10 text-muted-foreground">{falhou
+                ? <>Não foi possível carregar as entregas. <Button variant="link" className="h-auto p-0" onClick={() => recarregar()}>Tentar novamente</Button></>
+                : carregando ? "Carregando…" : termo ? `Nenhuma entrega encontrada para "${termo}".` : "Nenhuma entrega registrada ainda."}</td></tr>}
             </tbody>
           </table>
         </div>
