@@ -1,0 +1,37 @@
+ISOLAMENTO VALIDADO: /tmp/epi-c2-pg | 55433 | epi_c2_staging | TCP desativado
+these 2 paths will be fetched (3.0 MiB download, 15.3 MiB unpacked):
+  /nix/store/2pwq921rlh9s823qczfh3x4n54rm4qh0-libpq-18.6
+  /nix/store/00vf0msavrl2x04nr7nf0qnpwa2q5g06-postgrest-14.12-bin
+copying path '/nix/store/2pwq921rlh9s823qczfh3x4n54rm4qh0-libpq-18.6' from 'https://cache.numtide.com'...
+copying path '/nix/store/00vf0msavrl2x04nr7nf0qnpwa2q5g06-postgrest-14.12-bin' from 'https://cache.nixos.org'...
+== FASE L: banco como o da operação hoje (sem ledger, sem a visão) ==
+ok   - sem a visão, o banco responde relação inexistente e a leitura usa a tabela atual
+ok   - entrega normal aparece na listagem e na posse (operação atual preservada)
+ok   - depois da detecção, a visão não é consultada de novo nesta sessão
+ok   - troca automática (Luva M -> Luva G) também reflete na posse antes do ledger
+E3 fase legado: 4 aprovados, 0 reprovados
+== FASE V: mesma base com a migration consolidada aplicada ==
+ok   - estrutura: a visão tem exatamente as colunas e os tipos da tabela
+ok   - estrutura: visão é security_invoker e só concede leitura a perfis autenticados
+ok   - PostgREST resolve os relacionamentos da visão com EPIs e colaboradores
+ok   - entrega normal: aparece na listagem pela visão e aumenta a posse
+ok   - entrega múltipla: todos os itens aparecem, com as quantidades certas
+ok   - paginação: itens da mesma operação (mesma data) não se repetem nem somem entre páginas
+ok   - busca por nome de EPI e por colaborador continua filtrando
+ok   - troca automática com EPIs de ids diferentes (Luva M -> Luva G): só a nova fica em posse
+ok   - troca nova fica vinculada à entrega e o cancelamento da entrega vinculada segue bloqueado
+ok   - retificação: só a versão vigente é listada e contabilizada
+ok   - várias retificações em sequência (quantidade e depois EPI): sem duplicidade
+ok   - compensação nunca aparece como entrega nem no histórico da ficha
+ok   - cancelamento: a entrega sai da listagem, a posse zera e o estoque volta
+ok   - total da listagem = entregas vigentes no banco (canceladas e compensações fora)
+ok   - posse da tela = posse calculada pelo banco (ach02_saldo_posse), EPI a EPI
+ok   - colaboradores diferentes: nenhuma linha de um aparece na ficha do outro
+ok   - segurança: perfil líder lê, mas não cancela
+ok   - segurança: usuário sem perfil recebe lista vazia (RLS), sem acesso ao histórico
+ok   - erros: sem sessão ou com token inválido a leitura falha, sem recorrer ao histórico bruto
+ok   - consultas: uma página de entregas usa uma leitura da visão e uma de responsáveis
+E3 fase ledger: 20 aprovados, 0 reprovados
+MIGRATION INALTERADA: sha256=a75850356ac19d66faff4ca934b3c977581589850ba1b7d5511076501d72de5f
+APROVADO — Etapa 3: leitura das telas validada por HTTP local nas duas fases; nada remoto; cluster será parado e descartado
+server stopped

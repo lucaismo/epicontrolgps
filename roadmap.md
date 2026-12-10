@@ -51,4 +51,10 @@
 - [x] Análise de dependências entre patches 01–05 e migrations oficiais.
 - [x] Migration consolidada em database/migration_oficial, sem aplicação remota.
 - [x] Validação local: schema idêntico ao staging; 65 testes sobre a consolidada em três rodadas; 308 no run_c2.sh; resultados em c2_corrections/etapa2/RESULTS_ETAPA2.md.
-- [ ] Aplicação em ambiente remoto e adaptação das telas: aguardam autorização expressa do Lucas.
+- [ ] Aplicação em ambiente remoto: aguarda autorização expressa do Lucas.
+
+## Etapa 3 — telas de Entregas e ficha do colaborador no ledger, exclusivamente local
+- [x] Diagnóstico da visão movimentacoes_vigentes e das consultas das duas telas.
+- [x] Leitura e posse pelas movimentações vigentes, com reserva pela tabela enquanto a visão não existe.
+- [x] 17 testes unitários e 24 de integração HTTP local em três rodadas; resultados em c2_corrections/etapa3/RESULTS_ETAPA3.md.
+- [ ] Confirmação do Lucas sobre a leitura de reserva; Consumo, Dashboard, Relatórios e MCP ainda leem o histórico bruto (Etapa 4, não autorizada).

@@ -152,5 +152,7 @@ export const REVIEW_USER_ID = REVIEW_USER;
 
 export const TABLES: Record<string, any[]> = {
   epis, colaboradores, colaborador_tamanhos, movimentacoes, compras_config, pedidos_compra,
+  // Etapa 3: as fixtures não têm cancelamentos nem compensações; a visão vigente é o próprio conjunto.
+  movimentacoes_vigentes: movimentacoes,
   compras_ajustes, inventarios, inventario_itens, profiles, user_roles, auditoria,
 };

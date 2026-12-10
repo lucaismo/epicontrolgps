@@ -41,7 +41,11 @@ async function teste(nome: string, fn: () => Promise<void> | void) {
   try { await fn(); ok++; console.log(`ok   - ${nome}`); }
   catch (e: any) { falhas++; console.log(`FALHA - ${nome}\n        ${e?.message ?? JSON.stringify(e)}`); }
 }
-function igual(a: unknown, b: unknown, msg = "") {
+// Comparação independente da ordem das chaves dos objetos (a ordem das listas continua valendo).
+const canon = (v: any): any => Array.isArray(v) ? v.map(canon)
+  : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v;
+function igual(x: unknown, y: unknown, msg = "") {
+  const a = canon(x), b = canon(y);
   if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${msg} esperado ${JSON.stringify(b)}, obtido ${JSON.stringify(a)}`);
 }
 function verdade(v: unknown, msg: string) { if (!v) throw new Error(msg); }
