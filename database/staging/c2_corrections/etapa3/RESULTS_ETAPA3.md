@@ -22,7 +22,7 @@ Estrutura real da visão (migration consolidada, linha 969):
 
 Problemas e riscos encontrados:
 
-1. **A visão não existe no banco em uso.** A migration não foi aplicada (por decisão). Uma troca direta para a visão deixaria Entregas e a ficha do colaborador com erro na operação atual. Não é incompatibilidade de estrutura da visão; é de ordem de promoção. Pergunta enviada ao Lucas; adotada a opção "visão, com tabela atual de reserva" (ver B).
+1. **A visão não existe no banco em uso.** A migration não foi aplicada (por decisão). Uma troca direta para a visão deixaria Entregas e a ficha do colaborador com erro na operação atual. Não é incompatibilidade de estrutura da visão; é de ordem de promoção. Pergunta enviada ao Lucas, que confirmou a opção "visão, com tabela atual de reserva" (ver B).
 2. Leitura bruta listaria entrega cancelada, original retificada e contaria ambas na posse depois do ledger.
 3. Erros de consulta eram ignorados nas duas telas (lista vazia indistinguível de falha); a busca auxiliar e a de nomes dos responsáveis também.
 4. Ordenação só por data: itens da mesma operação têm a mesma data e podiam repetir ou sumir entre páginas.
@@ -122,4 +122,4 @@ Criados: `src/lib/movimentacoes-vigentes.ts`, `src/lib/movimentacoes-vigentes.te
 
 Aprovada: os dez cenários exigidos passaram por HTTP real em três rodadas, a posse da tela coincide com a do banco e não há regressão nos testes existentes.
 
-Ressalvas: (1) leitura de reserva pela tabela enquanto a migration não é aplicada, decisão ainda aguardando confirmação do Lucas; (2) nenhuma verificação autenticada contra o ambiente em uso; (3) demais leitores continuam no histórico bruto.
+Ressalvas: (1) leitura de reserva pela tabela enquanto a migration não é aplicada, opção confirmada pelo Lucas, a remover após a aplicação; (2) nenhuma verificação autenticada contra o ambiente em uso; (3) demais leitores continuam no histórico bruto.

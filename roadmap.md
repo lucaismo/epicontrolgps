@@ -57,4 +57,5 @@
 - [x] Diagnóstico da visão movimentacoes_vigentes e das consultas das duas telas.
 - [x] Leitura e posse pelas movimentações vigentes, com reserva pela tabela enquanto a visão não existe.
 - [x] 17 testes unitários e 24 de integração HTTP local em três rodadas; resultados em c2_corrections/etapa3/RESULTS_ETAPA3.md.
-- [ ] Confirmação do Lucas sobre a leitura de reserva; Consumo, Dashboard, Relatórios e MCP ainda leem o histórico bruto (Etapa 4, não autorizada).
+- [x] Leitura de reserva pela tabela enquanto a visão não existe: confirmada pelo Lucas.
+- [ ] Consumo, Dashboard, Relatórios e MCP ainda leem o histórico bruto (Etapa 4, aguarda autorização expressa do Lucas).
