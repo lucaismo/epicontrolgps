@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { consultarVigentes, type ClienteLeitura } from "@/lib/movimentacoes-vigentes";
 
 /**
  * Tipos de movimentação que representam SAÍDA REAL (consumo) de EPI.
@@ -52,22 +53,34 @@ export async function fetchPaginado<T>(
 }
 
 /**
- * Busca TODAS as entregas desde a data informada, paginando de 1000 em 1000.
+ * Busca TODAS as entregas VIGENTES desde a data informada, paginando de 1000 em 1000.
  * O backend limita cada resposta a 1000 linhas; sem paginação o consumo era truncado.
+ *
+ * Consumo = entregas vigentes. A vigência (sem canceladas, sem a original de uma retificação,
+ * sem compensações de estoque) vem da visão do ledger, lida por `consultarVigentes`; a tabela
+ * atual só é usada quando o banco informa que a visão não existe. Qualquer outro erro é propagado.
+ * Cada movimentação entra uma única vez (por id), em ordem estável de data e id.
  */
-export async function fetchEntregasDesde(desdeIso: string): Promise<EntregaRow[]> {
+export async function fetchEntregasDesde(
+  desdeIso: string,
+  cliente: ClienteLeitura = supabase as unknown as ClienteLeitura,
+): Promise<EntregaRow[]> {
+  const vistos = new Set<string>();
   const out: EntregaRow[] = [];
   for (let from = 0; from < 200_000; from += PAGE) {
-    const { data, error } = await supabase.from("movimentacoes")
-      .select("epi_id,quantidade,tipo,data_movimentacao")
+    const { data } = await consultarVigentes(cliente, (consulta) => consulta
+      .select("id,epi_id,quantidade,tipo,data_movimentacao")
       .eq("tipo", "entrega")
       .gte("data_movimentacao", desdeIso)
       .order("data_movimentacao", { ascending: true })
       .order("id", { ascending: true })
-      .range(from, from + PAGE - 1);
-    if (error) throw error;
-    out.push(...((data ?? []) as EntregaRow[]));
-    if (!data || data.length < PAGE) break;
+      .range(from, from + PAGE - 1));
+    for (const { id, epi_id, quantidade, tipo, data_movimentacao } of data) {
+      if (vistos.has(id)) continue;
+      vistos.add(id);
+      out.push({ epi_id, quantidade, tipo, data_movimentacao });
+    }
+    if (data.length < PAGE) break;
   }
   return out;
 }
