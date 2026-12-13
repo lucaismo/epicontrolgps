@@ -1,0 +1,26 @@
+ISOLAMENTO VALIDADO: /tmp/epi-c2-pg | 55433 | epi_c2_staging | TCP desativado
+== FASE L: banco como o da operação hoje (sem ledger, sem a visão) ==
+ok   - reserva: sem a visão, o banco responde relação inexistente e o consumo lê a tabela atual
+ok   - reserva: entregas normais e múltiplas contam uma vez (operação atual preservada)
+ok   - reserva: troca automática (Luva M -> Luva G) conta as duas entregas e não conta a baixa
+ok   - reserva: depois da detecção, a visão não é consultada de novo nesta sessão
+ok   - reserva: sem sessão a leitura falha, sem lista vazia
+E4.1 fase legado: 5 aprovados, 0 reprovados
+== FASE V: mesma base com a migration consolidada aplicada ==
+ok   - visão: o consumo é lido da visão vigente, numa única consulta, sem tocar a tabela
+ok   - entrega normal contabilizada uma única vez
+ok   - múltiplas entregas válidas (mesma operação, mesma data) somam por EPI
+ok   - entrega cancelada não é contabilizada; o histórico bruto a preserva
+ok   - retificação de quantidade: só a versão vigente conta (sem duplicidade)
+ok   - retificações em sequência, trocando o EPI: o consumo migra para o EPI vigente
+ok   - compensações existem no bruto e nunca entram no consumo
+ok   - troca automática entre EPIs de ids diferentes: duas entregas contam, a baixa do anterior não
+ok   - consumo do serviço = soma das entregas vigentes no banco; o bruto é maior
+ok   - cada movimentação uma única vez e nenhuma quantidade negativa
+ok   - filtro por período: só entregas a partir da data; período sem movimentações devolve vazio
+ok   - segurança: líder lê o mesmo consumo; usuário sem perfil recebe vazio (RLS), sem reserva
+ok   - erros: sem sessão ou com token inválido o serviço falha, sem lista vazia e sem ler a tabela
+E4.1 fase ledger: 13 aprovados, 0 reprovados
+MIGRATION INALTERADA: sha256=a75850356ac19d66faff4ca934b3c977581589850ba1b7d5511076501d72de5f
+APROVADO — Etapa 4.1: serviço de consumo validado por HTTP local nas duas fases; nada remoto; cluster será parado e descartado
+exit=0

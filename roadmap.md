@@ -58,4 +58,9 @@
 - [x] Leitura e posse pelas movimentações vigentes, com reserva pela tabela enquanto a visão não existe.
 - [x] 17 testes unitários e 24 de integração HTTP local em três rodadas; resultados em c2_corrections/etapa3/RESULTS_ETAPA3.md.
 - [x] Leitura de reserva pela tabela enquanto a visão não existe: confirmada pelo Lucas.
-- [ ] Consumo, Dashboard, Relatórios e MCP ainda leem o histórico bruto (Etapa 4, aguarda autorização expressa do Lucas).
+- [x] Consumo: tratado na Etapa 4.1.
+
+## Etapa 4.1 — serviço de consumo no ledger, exclusivamente local
+- [x] fetchEntregasDesde lê as movimentações vigentes, com a mesma reserva da Etapa 3.
+- [x] 12 testes unitários e 18 por HTTP local em três rodadas; resultados em c2_corrections/etapa4/RESULTS_ETAPA4_1.md.
+- [ ] Dashboard, Relatórios e MCP ainda leem o histórico bruto em consultas próprias (Etapa 4.2 em diante, aguarda autorização expressa do Lucas).

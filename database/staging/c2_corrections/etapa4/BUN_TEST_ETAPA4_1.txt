@@ -1,0 +1,39 @@
+bun test v1.4.5 (a7733435c)
+
+src/lib/consumo.test.ts:
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > entrega normal é contabilizada uma única vez, com o contrato de colunas preservado [1.39ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > múltiplas entregas válidas somam por EPI [0.54ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > o que a visão não devolve (cancelada, original retificada) não entra; a tabela não é consultada [0.17ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > só o tipo entrega é consumo: troca, devolução, ajuste e entrada de estoque ficam de fora [0.21ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > filtro por período: só entregas a partir da data informada (limite incluído) [0.19ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > período sem movimentações devolve lista vazia, sem erro [0.12ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > resultado independe da ordem em que as linhas estão guardadas [0.32ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > paginação: mais de 1000 entregas são lidas por inteiro, cada uma uma vez [11.15ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > uma linha que reaparece entre páginas não é contada duas vezes [4.64ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > reserva: sem a visão (PGRST205 ou 42P01), lê a tabela atual e não volta a consultar a visão [0.55ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > permissão, autenticação e conexão: o erro é propagado, sem reserva e sem lista vazia [0.38ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > erro na tabela de reserva também é propagado [0.12ms]
+
+src/lib/movimentacoes-vigentes.test.ts:
+(pass) calcularPosse (somente movimentações vigentes) > entrega válida aumenta a posse pela quantidade [0.26ms]
+(pass) calcularPosse (somente movimentações vigentes) > várias entregas do mesmo EPI somam; EPIs diferentes não se misturam [0.69ms]
+(pass) calcularPosse (somente movimentações vigentes) > troca automática retira o EPI anterior e mantém o novo, mesmo com ids diferentes [0.07ms]
+(pass) calcularPosse (somente movimentações vigentes) > cada tipo de saída reduz a posse [0.10ms]
+(pass) calcularPosse (somente movimentações vigentes) > ajustes e entradas de estoque não contam como posse [0.05ms]
+(pass) calcularPosse (somente movimentações vigentes) > sem movimentações vigentes a posse é vazia; saldo zerado some da lista [0.04ms]
+(pass) calcularPosse (somente movimentações vigentes) > ordena pela entrega mais recente e informa a data dela [0.05ms]
+(pass) consultarVigentes > usa a visão vigente quando ela existe [0.30ms]
+(pass) consultarVigentes > sem a visão no banco, lê a tabela e não repete a tentativa [0.18ms]
+(pass) consultarVigentes > erro de permissão ou de rede na visão é propagado, sem ler o histórico bruto [0.20ms]
+(pass) consultarVigentes > depois que a visão respondeu, a ausência dela vira erro (nunca volta ao histórico bruto) [0.15ms]
+(pass) consultarVigentes > erro na tabela de reserva também é propagado [0.09ms]
+(pass) consultarVigentes > relacaoAusente reconhece só relação inexistente [0.04ms]
+(pass) leitores das telas > página de entregas: resposta vazia vira lista vazia com total zero [0.50ms]
+(pass) leitores das telas > busca sem colaborador nem EPI correspondente não consulta movimentações [0.36ms]
+(pass) leitores das telas > falha na busca auxiliar é propagada em vez de parecer lista vazia [0.15ms]
+(pass) leitores das telas > anexa o responsável às linhas da listagem e da ficha [1.46ms]
+
+ 29 pass
+ 0 fail
+ 66 expect() calls
+Ran 29 tests across 2 files. [89.00ms]
