@@ -1,0 +1,84 @@
+bun test v1.4.5 (a7733435c)
+
+src/lib/consumo.test.ts:
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > entrega normal é contabilizada uma única vez, com o contrato de colunas preservado [1.57ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > múltiplas entregas válidas somam por EPI [0.29ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > o que a visão não devolve (cancelada, original retificada) não entra; a tabela não é consultada [0.16ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > só o tipo entrega é consumo: troca, devolução, ajuste e entrada de estoque ficam de fora [0.10ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > filtro por período: só entregas a partir da data informada (limite incluído) [0.08ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > período sem movimentações devolve lista vazia, sem erro [0.06ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > resultado independe da ordem em que as linhas estão guardadas [0.18ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > paginação: mais de 1000 entregas são lidas por inteiro, cada uma uma vez [5.85ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > uma linha que reaparece entre páginas não é contada duas vezes [2.39ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > reserva: sem a visão (PGRST205 ou 42P01), lê a tabela atual e não volta a consultar a visão [0.35ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > permissão, autenticação e conexão: o erro é propagado, sem reserva e sem lista vazia [0.20ms]
+(pass) fetchEntregasDesde (consumo = entregas vigentes) > erro na tabela de reserva também é propagado [0.06ms]
+
+src/lib/estoque-calc.test.ts:
+(pass) motor de estoque sobre entregas vigentes > janelas de 30, 90 e 365 dias somam por EPI [0.15ms]
+(pass) motor de estoque sobre entregas vigentes > consumo diário prioriza 90 dias, depois 30, depois 365 [0.03ms]
+(pass) motor de estoque sobre entregas vigentes > compra sugerida = consumo × (período sem reposição + segurança) − (estoque + em trânsito) [0.15ms]
+(pass) motor de estoque sobre entregas vigentes > estoque suficiente não gera compra [0.02ms]
+(pass) motor de estoque sobre entregas vigentes > uma entrega cancelada, se fosse contada, mudaria a sugestão [0.02ms]
+(pass) motor de estoque sobre entregas vigentes > sem consumo: usa o mínimo cadastrado e não sugere compra [0.02ms]
+(pass) motor de estoque sobre entregas vigentes > lead time: dia do pedido já passado usa o próximo ciclo; recebimento sempre depois do pedido [11.66ms]
+
+src/lib/inteligencia-integracao.test.ts:
+(pass) integração da inteligência > agrupa por EPI com a maior prioridade [0.17ms]
+(pass) integração da inteligência > insights sem epiId agrupam pelo item-base [0.03ms]
+(pass) integração da inteligência > todos os sete tipos têm destino [0.01ms]
+(pass) integração da inteligência > separa dados insuficientes [0.60ms]
+(pass) integração da inteligência > sem movimentações → vazio [0.04ms]
+(pass) integração da inteligência > falha da análise fica isolada [0.05ms]
+
+src/lib/inteligencia-operacional.test.ts:
+(pass) inteligência operacional > aumento de consumo ≥30% [0.23ms]
+(pass) inteligência operacional > queda de consumo ≥30% [0.23ms]
+(pass) inteligência operacional > variação abaixo de 30% não gera insight [0.09ms]
+(pass) inteligência operacional > sem histórico anterior → dados insuficientes, sem variação [0.07ms]
+(pass) inteligência operacional > volume insuficiente (<5 registros) → sem variação [0.05ms]
+(pass) inteligência operacional > tendência persistente vs pico isolado [5.37ms]
+(pass) inteligência operacional > estoque depende de pedido em aberto [0.09ms]
+(pass) inteligência operacional > sem pedido em aberto e cobertura curta não duplica o sinal de ruptura [0.04ms]
+(pass) inteligência operacional > cobertura excessiva (>4× período) [0.05ms]
+(pass) inteligência operacional > concentração por tamanho usa entregas reais [0.23ms]
+(pass) inteligência operacional > tamanho ausente ou que não corresponde ao nome não é inferido [0.18ms]
+(pass) inteligência operacional > poucas entregas por tamanho → dados insuficientes [2.64ms]
+(pass) inteligência operacional > dados vazios, nulos ou inválidos são seguros [0.09ms]
+
+src/lib/movimentacoes-vigentes.test.ts:
+(pass) calcularPosse (somente movimentações vigentes) > entrega válida aumenta a posse pela quantidade [0.19ms]
+(pass) calcularPosse (somente movimentações vigentes) > várias entregas do mesmo EPI somam; EPIs diferentes não se misturam [0.36ms]
+(pass) calcularPosse (somente movimentações vigentes) > troca automática retira o EPI anterior e mantém o novo, mesmo com ids diferentes [0.04ms]
+(pass) calcularPosse (somente movimentações vigentes) > cada tipo de saída reduz a posse [0.05ms]
+(pass) calcularPosse (somente movimentações vigentes) > ajustes e entradas de estoque não contam como posse [0.07ms]
+(pass) calcularPosse (somente movimentações vigentes) > sem movimentações vigentes a posse é vazia; saldo zerado some da lista [0.03ms]
+(pass) calcularPosse (somente movimentações vigentes) > ordena pela entrega mais recente e informa a data dela [0.03ms]
+(pass) consultarVigentes > usa a visão vigente quando ela existe [0.15ms]
+(pass) consultarVigentes > sem a visão no banco, lê a tabela e não repete a tentativa [0.08ms]
+(pass) consultarVigentes > erro de permissão ou de rede na visão é propagado, sem ler o histórico bruto [0.11ms]
+(pass) consultarVigentes > depois que a visão respondeu, a ausência dela vira erro (nunca volta ao histórico bruto) [0.07ms]
+(pass) consultarVigentes > erro na tabela de reserva também é propagado [0.04ms]
+(pass) consultarVigentes > relacaoAusente reconhece só relação inexistente [0.02ms]
+(pass) leitores das telas > página de entregas: resposta vazia vira lista vazia com total zero [0.28ms]
+(pass) leitores das telas > busca sem colaborador nem EPI correspondente não consulta movimentações [0.23ms]
+(pass) leitores das telas > falha na busca auxiliar é propagada em vez de parecer lista vazia [0.07ms]
+(pass) leitores das telas > anexa o responsável às linhas da listagem e da ficha [0.32ms]
+
+src/lib/sinais-operacionais.test.ts:
+(pass) sinais operacionais > estoque zerado gera CRITICA e não gera ruptura nem compra [0.15ms]
+(pass) sinais operacionais > cobertura menor que o período sem reposição gera risco de ruptura [0.12ms]
+(pass) sinais operacionais > cobertura igual ao período não gera risco de ruptura [0.03ms]
+(pass) sinais operacionais > compra sugerida > 0 gera compra necessária com o mesmo número [0.03ms]
+(pass) sinais operacionais > compra sugerida = 0 não gera compra necessária [0.02ms]
+(pass) sinais operacionais > consumo 30% acima da média gera sinal; abaixo de 30% não [0.06ms]
+(pass) sinais operacionais > sem histórico anterior não gera consumo acima do padrão [0.02ms]
+(pass) sinais operacionais > estoque > 0 sem entregas em 90 dias gera sem movimentação (BAIXA) [0.04ms]
+(pass) sinais operacionais > valores ausentes (sem consumo, dias_seguranca nulo) são seguros [0.04ms]
+(pass) sinais operacionais > múltiplos sinais legítimos para o mesmo EPI [0.03ms]
+(pass) sinais operacionais > ordenação: CRITICA > ALTA > MEDIA > BAIXA [0.08ms]
+
+ 66 pass
+ 0 fail
+ 144 expect() calls
+Ran 66 tests across 6 files. [75.00ms]

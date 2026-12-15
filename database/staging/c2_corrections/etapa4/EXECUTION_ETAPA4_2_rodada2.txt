@@ -1,0 +1,49 @@
+waiting for server to start.... done
+server started
+ISOLAMENTO VALIDADO: /tmp/epi-c2-pg | 55433 | epi_c2_staging | TCP desativado
+psql:/dev-server/supabase/migrations/20260620164814_b675a096-c536-499a-a3ba-52b18ab9af97.sql:7: NOTICE:  constraint "colaboradores_matricula_formato_chk" of relation "colaboradores" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:22: NOTICE:  policy "Admin consulta auditoria" for relation "public.auditoria" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:55: NOTICE:  trigger "trg_auditoria_epis" for relation "public.epis" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:59: NOTICE:  trigger "trg_auditoria_colaboradores" for relation "public.colaboradores" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:63: NOTICE:  trigger "trg_auditoria_movimentacoes" for relation "public.movimentacoes" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:67: NOTICE:  trigger "trg_auditoria_inventarios" for relation "public.inventarios" does not exist, skipping
+== FASE L: banco como o da operação hoje (sem ledger, sem a visão) ==
+ok   - cenário: entregas, cancelamento, retificações, troca automática e pedidos gravados pelas RPCs reais
+ok   - fonte: o consumo dos módulos vem da tabela atual (reserva, a visão não existe)
+ok   - 1 consumo normal e 6 períodos distintos: janelas de 30, 90 e 365 dias
+ok   - 2 entrega cancelada não entra no consumo, na cobertura nem na sugestão
+ok   - 3 entrega retificada conta só a versão vigente; trocar o EPI migra o consumo
+ok   - 5 e 10 troca automática entre tamanhos (EPIs de ids diferentes): cada tamanho conta a sua entrega, uma vez
+ok   - 7 estoque abaixo do mínimo: nível crítico, prioridade alta e compra sugerida
+ok   - 8 estoque suficiente: nível normal, prioridade baixa, sem compra; pedido recebido não é trânsito
+ok   - 9 sugestão de compra usa o consumo vigente e desconta só pedidos em aberto
+ok   - sem consumo registrado: mínimo cadastrado como referência, nenhuma compra inventada
+ok   - lead time e datas: período sem reposição = espera até o pedido + prazo, com pedido antes do recebimento
+ok   - módulos = banco: janelas, estoque, trânsito, disponível, sugestão e mínimo calculados direto no banco local
+ok   - estoque físico coerente: saldo inicial menos as entregas vigentes (EPIs sem pedido recebido)
+ok   - erros: sem sessão o cálculo falha; não vira consumo zero nem leitura de reserva
+E4.2 fase legado: 14 aprovados, 0 reprovados
+== FASE V: mesma base com a migration consolidada aplicada ==
+psql:/dev-server/database/migration_oficial/0004_ach02l_ledger_consolidado.sql:205: NOTICE:  trigger "trg_validar_inventario_item_status" for relation "public.inventario_itens" does not exist, skipping
+ok   - cenário: entregas, cancelamento, retificações, troca automática e pedidos gravados pelas RPCs reais
+ok   - fonte: o consumo dos módulos vem da visão vigente
+ok   - 1 consumo normal e 6 períodos distintos: janelas de 30, 90 e 365 dias
+ok   - 2 entrega cancelada não entra no consumo, na cobertura nem na sugestão
+ok   - 3 entrega retificada conta só a versão vigente; trocar o EPI migra o consumo
+ok   - 5 e 10 troca automática entre tamanhos (EPIs de ids diferentes): cada tamanho conta a sua entrega, uma vez
+ok   - 7 estoque abaixo do mínimo: nível crítico, prioridade alta e compra sugerida
+ok   - 8 estoque suficiente: nível normal, prioridade baixa, sem compra; pedido recebido não é trânsito
+ok   - 9 sugestão de compra usa o consumo vigente e desconta só pedidos em aberto
+ok   - sem consumo registrado: mínimo cadastrado como referência, nenhuma compra inventada
+ok   - lead time e datas: período sem reposição = espera até o pedido + prazo, com pedido antes do recebimento
+ok   - módulos = banco: janelas, estoque, trânsito, disponível, sugestão e mínimo calculados direto no banco local
+ok   - estoque físico coerente: saldo inicial menos as entregas vigentes (EPIs sem pedido recebido)
+ok   - 4 compensações existem no histórico bruto e não viram consumo; pelo bruto os números seriam maiores
+ok   - erros: sem sessão o cálculo falha; não vira consumo zero nem leitura de reserva
+E4.2 fase ledger: 15 aprovados, 0 reprovados
+== EQUIVALÊNCIA: mesmos eventos nas duas fases devem dar os mesmos números ==
+ok   - 12 EPIs sintéticos com consumo, estoque, cobertura, mínimo, sugestão, prioridade e nível idênticos nas duas fases
+MIGRATION INALTERADA: sha256=a75850356ac19d66faff4ca934b3c977581589850ba1b7d5511076501d72de5f
+APROVADO — Etapa 4.2: Compras e indicadores dependentes validados por HTTP local nas duas fases, com resultados equivalentes; nada remoto; cluster será parado e descartado
+waiting for server to shut down.... done
+server stopped

@@ -1,3 +1,4 @@
+// @ts-nocheck -- executado com "bun test" (tipos de bun:test não instalados)
 import { describe, expect, test } from "bun:test";
 import { CONSUMO_ZERO, DIA_MS, agregarConsumo, calcLeadTime, calcularLinha, consumoDiario } from "./estoque-calc";
 

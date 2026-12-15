@@ -83,7 +83,7 @@ const txt = (v: string | null) => v === null ? "NULL" : `'${v}'`;
 sql(`INSERT INTO public.colaboradores (id, nome, matricula, funcao, turno) VALUES
   ${Array.from({ length: 12 }, (_, i) => `('${colab(i + 1)}','Sintetico E42 ${N}-${i + 1}','942${N}${String(i + 1).padStart(2, "0")}','Operador','1')`).join(",")};
  INSERT INTO public.epis (id, nome, categoria, tamanho, estoque_atual, estoque_minimo, custo_unitario, dias_seguranca) VALUES
-  ${CHAVES.map((k) => `('${EPI[k]}','${DEF[k][0]} f${N}',${txt(DEF[k][1])},${txt(DEF[k][2])},${DEF[k][3]},${DEF[k][4]},1,${DEF[k][5]})`).join(",")};
+  ${CHAVES.map((k) => `('${EPI[k]}','${DEF[k][0].replace("E42", `E42f${N}`)}',${txt(DEF[k][1])},${txt(DEF[k][2])},${DEF[k][3]},${DEF[k][4]},1,${DEF[k][5]})`).join(",")};
  INSERT INTO public.pedidos_compra (epi_id, quantidade, status, data_prevista) VALUES
   ('${EPI.transito}', 20, 'em_aberto', current_date + 10), ('${EPI.transito}', 5, 'em_aberto', NULL),
   ('${EPI.transito}', 50, 'recebido', current_date - 30), ('${EPI.suficiente}', 7, 'recebido', NULL);`);
