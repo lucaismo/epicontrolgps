@@ -17,6 +17,7 @@ import { useAuth, canManageRegistros, canMovimentar } from "@/lib/auth";
 import { toast } from "sonner";
 import { StockBadge } from "@/components/StockBadge";
 import { useEpiMetrics } from "@/hooks/use-epi-metrics";
+import { FalhaConsumo } from "@/components/FalhaConsumo";
 import { DIAS_SEGURANCA_MINIMO, type NivelEstoque } from "@/lib/estoque-calc";
 import { ConsumptionCell, CoverageIndicator, StatCard, StockLevel } from "@/components/metrics";
 
@@ -53,7 +54,8 @@ function EpisPage() {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Epi | null>(null);
   const [entradaFor, setEntradaFor] = useState<Epi | null>(null);
-  const { metricaDe, lead } = useEpiMetrics();
+  const { metricaDe, lead, consumoIndisponivel, erroMovs, consultandoMovs, recarregarConsumo } = useEpiMetrics();
+  const semConsumo = <span className="text-muted-foreground" title="Consumo indisponível">—</span>;
   const filterNivel: NivelFiltro | "all" = nivelUrl ?? "all";
 
   const { data: list = [] } = useQuery({
@@ -137,11 +139,19 @@ function EpisPage() {
         )}
       </div>
 
+      {erroMovs && (
+        <FalhaConsumo onRetry={() => recarregarConsumo()} tentando={consultandoMovs}>
+          {consumoIndisponivel
+            ? "Consumo, cobertura e mínimo recomendado não estão sendo exibidos; a situação do estoque usa apenas o mínimo cadastrado."
+            : "A atualização falhou; os valores abaixo são da última leitura bem-sucedida."}
+        </FalhaConsumo>
+      )}
+
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard icon={Boxes} label="EPIs ativos" value={resumo.total} />
         <StatCard icon={XCircle} label="Zerados" value={resumo.zerados} tone={resumo.zerados ? "danger" : "neutral"} hint="sem estoque disponível" />
-        <StatCard icon={AlertTriangle} label="Abaixo do mínimo" value={resumo.criticos} tone={resumo.criticos ? "danger" : "neutral"} hint="com estoque, abaixo do recomendado" />
-        <StatCard icon={CalendarClock} label="Ruptura no ciclo" value={resumo.ruptura} tone={resumo.ruptura ? "warning" : "neutral"} hint={`acabam em menos de ${lead.dias} dias`} />
+        <StatCard icon={AlertTriangle} label="Abaixo do mínimo" value={resumo.criticos} tone={resumo.criticos ? "danger" : "neutral"} hint={consumoIndisponivel ? "pelo mínimo cadastrado; consumo indisponível" : "com estoque, abaixo do recomendado"} />
+        <StatCard icon={CalendarClock} label="Ruptura no ciclo" value={consumoIndisponivel ? "—" : resumo.ruptura} tone={resumo.ruptura ? "warning" : "neutral"} hint={consumoIndisponivel ? "consumo indisponível" : `acabam em menos de ${lead.dias} dias`} />
       </div>
 
       <Card className="p-3 flex flex-col md:flex-row gap-2">
@@ -179,9 +189,9 @@ function EpisPage() {
               <div><div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Estoque</div>
                 <StockLevel atual={e.estoque_atual} minimoCalc={m.minimoCalc} minimoCadastrado={e.estoque_minimo} nivel={m.nivel} /></div>
               <div><div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Consumo</div>
-                <ConsumptionCell mensal={m.mensal} diario={m.diario} /></div>
+                {consumoIndisponivel ? semConsumo : <ConsumptionCell mensal={m.mensal} diario={m.diario} />}</div>
               <div><div className="text-[10px] uppercase tracking-wide text-muted-foreground mb-1">Cobertura</div>
-                <CoverageIndicator cobertura={m.cobertura} ruptura={m.ruptura} leadDias={lead.dias} /></div>
+                {consumoIndisponivel ? semConsumo : <CoverageIndicator cobertura={m.cobertura} ruptura={m.ruptura} leadDias={lead.dias} />}</div>
             </div>
             {(canEdit || canEditStock) && <div className="flex justify-end pt-2 border-t">{acoes(e, true)}</div>}
           </Card>
@@ -216,8 +226,8 @@ function EpisPage() {
                     </div>
                   </td>
                   <td><StockLevel atual={e.estoque_atual} minimoCalc={m.minimoCalc} minimoCadastrado={e.estoque_minimo} nivel={m.nivel} /></td>
-                  <td><ConsumptionCell mensal={m.mensal} diario={m.diario} /></td>
-                  <td><CoverageIndicator cobertura={m.cobertura} ruptura={m.ruptura} leadDias={lead.dias} /></td>
+                  <td>{consumoIndisponivel ? semConsumo : <ConsumptionCell mensal={m.mensal} diario={m.diario} />}</td>
+                  <td>{consumoIndisponivel ? semConsumo : <CoverageIndicator cobertura={m.cobertura} ruptura={m.ruptura} leadDias={lead.dias} />}</td>
                   <td><StockBadge atual={e.estoque_atual} minimo={m.minimoEfetivo} compact /></td>
                   <td className="num text-muted-foreground whitespace-nowrap">R$ {Number(e.custo_unitario).toFixed(2)}</td>
                   <td className="num">{acoes(e)}</td>

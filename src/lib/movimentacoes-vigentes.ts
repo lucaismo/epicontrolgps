@@ -140,3 +140,94 @@ export function calcularPosse(movs: readonly MovimentacaoPosse[]): Posse[] {
   }
   return Array.from(porEpi.values()).filter((p) => p.saldo > 0).sort((a, b) => b.ultima.localeCompare(a.ultima));
 }
+
+// ---- Etapa 4.3: Dashboard, Relatórios e MCP ----
+
+const LOTE = 1000;
+
+/** Lê todas as páginas (lotes de 1000) de uma consulta sobre as movimentações vigentes, cada linha uma única vez. */
+async function todasVigentes(
+  cliente: ClienteLeitura,
+  montar: (consulta: any) => any,
+): Promise<{ linhas: any[]; fonte: FonteMovimentacoes }> {
+  const vistos = new Set<string>();
+  const linhas: any[] = [];
+  let fonte: FonteMovimentacoes = FONTE_VIGENTES;
+  for (let from = 0; from < 200_000; from += LOTE) {
+    const r = await consultarVigentes(cliente, (consulta) => montar(consulta).range(from, from + LOTE - 1));
+    fonte = r.fonte;
+    for (const m of r.data) {
+      if (vistos.has(m.id)) continue;
+      vistos.add(m.id);
+      linhas.push(m);
+    }
+    if (r.data.length < LOTE) break;
+  }
+  return { linhas, fonte };
+}
+
+/**
+ * Movimentações vigentes de um período [inicio, fim), para os indicadores do Dashboard e o
+ * relatório de movimentações. `colunas` precisa incluir `id`. Canceladas, originais de
+ * retificação e compensações de estoque não aparecem.
+ */
+export async function buscarMovimentacoesPeriodo(
+  cliente: ClienteLeitura,
+  { inicio, fim, colunas, recentesPrimeiro = false }: { inicio: string; fim: string; colunas: string; recentesPrimeiro?: boolean },
+): Promise<any[]> {
+  const { linhas } = await todasVigentes(cliente, (consulta) => consulta
+    .select(colunas)
+    .gte("data_movimentacao", inicio)
+    .lt("data_movimentacao", fim)
+    .order("data_movimentacao", { ascending: !recentesPrimeiro })
+    .order("id", { ascending: true }));
+  return linhas;
+}
+
+export type MovimentacaoEvolucao = { id: string; tipo: string; quantidade: number | string | null; data_movimentacao: string };
+
+/**
+ * Evolução do estoque: duas leituras com papéis diferentes.
+ * - `vigentes`: o que conta como entrada e saída do mês (sem canceladas nem compensações).
+ * - `fisicas`: o histórico completo da tabela, com as entregas canceladas e as compensações
+ *   que devolveram o estoque. É o único que reconstrói o saldo físico de cada mês.
+ * Sem o ledger as duas são a mesma lista e a tabela é lida uma única vez.
+ */
+export async function buscarEvolucaoEstoque(
+  cliente: ClienteLeitura,
+  desdeIso: string,
+): Promise<{ vigentes: MovimentacaoEvolucao[]; fisicas: MovimentacaoEvolucao[] }> {
+  const montar = (consulta: any) => consulta
+    .select("id,tipo,quantidade,data_movimentacao")
+    .gte("data_movimentacao", desdeIso)
+    .order("data_movimentacao", { ascending: true })
+    .order("id", { ascending: true });
+  const { linhas: vigentes, fonte } = await todasVigentes(cliente, montar);
+  if (fonte === FONTE_LEGADA) return { vigentes, fisicas: vigentes };
+  const fisicas: MovimentacaoEvolucao[] = [];
+  for (let from = 0; from < 200_000; from += LOTE) {
+    const { data, error } = await montar(cliente.from(FONTE_LEGADA)).range(from, from + LOTE - 1);
+    if (error) throw error;
+    fisicas.push(...(data ?? []));
+    if (!data || data.length < LOTE) break;
+  }
+  return { vigentes, fisicas };
+}
+
+/** Últimas movimentações vigentes para a consulta MCP, com os mesmos filtros opcionais de tipo e data. */
+export async function listarMovimentacoesRecentes(
+  cliente: ClienteLeitura,
+  { tipo, since, limit }: { tipo?: string | undefined; since?: string | undefined; limit?: number | undefined },
+): Promise<any[]> {
+  const { data } = await consultarVigentes(cliente, (consulta) => {
+    let q = consulta
+      .select("id,tipo,quantidade,motivo,observacao,data_movimentacao,epis(nome,categoria),colaboradores(nome,matricula)")
+      .order("data_movimentacao", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(limit ?? 25);
+    if (tipo) q = q.eq("tipo", tipo);
+    if (since) q = q.gte("data_movimentacao", since);
+    return q;
+  });
+  return data;
+}

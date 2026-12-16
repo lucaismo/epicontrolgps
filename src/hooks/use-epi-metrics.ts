@@ -10,6 +10,8 @@ import { fetchEntregasDesde } from "@/lib/consumo";
  * Métricas de consumo/cobertura reaproveitando EXATAMENTE as mesmas queries do
  * módulo Compras (mesmas queryKeys => cache compartilhado, sem consulta duplicada).
  */
+const SEM_ENTREGAS: Awaited<ReturnType<typeof fetchEntregasDesde>> = [];
+
 export function useEpiMetrics(reportQueryErrors = false) {
   const desde = useMemo(() => new Date(Date.now() - 365 * DIA_MS).toISOString(), []);
 
@@ -23,11 +25,14 @@ export function useEpiMetrics(reportQueryErrors = false) {
     staleTime: 5 * 60_000,
   });
 
-  const { data: movs = [], isLoading: carregandoMovs, isFetching: consultandoMovs, isError: erroMovs } = useQuery({
+  const { data: movsLidas, isLoading: carregandoMovs, isFetching: consultandoMovs, isError: erroMovs, refetch: recarregarConsumo } = useQuery({
     queryKey: ["compras-movs"],
     queryFn: () => fetchEntregasDesde(desde),
     staleTime: 60_000,
   });
+  const movs = movsLidas ?? SEM_ENTREGAS;
+  // Falha sem nenhuma leitura anterior: não há consumo conhecido, e isso não é consumo zero.
+  const consumoIndisponivel = erroMovs && movsLidas === undefined;
 
   const { data: pedidos = [], isLoading: carregandoPedidosInicial, isFetching: carregandoPedidos, isError: erroPedidos } = useQuery({
     queryKey: ["compras-pedidos"],
@@ -64,6 +69,7 @@ export function useEpiMetrics(reportQueryErrors = false) {
   );
 
   return { lead, consumo, emTransito, metricaDe, config, pedidos, entregas365: movs, carregandoMovs, erroMovs,
+    consumoIndisponivel, recarregarConsumo,
     consultandoMovs, carregandoConfig, erroConfig, carregandoPedidos, erroPedidos,
     carregandoConfigInicial, carregandoPedidosInicial };
 }

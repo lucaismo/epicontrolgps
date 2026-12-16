@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { StatCard, fmtNum } from "@/components/metrics";
 import { Ruler, UserCheck, UserX, AlertTriangle, Search } from "lucide-react";
 import { useEpiMetrics } from "@/hooks/use-epi-metrics";
+import { FalhaConsumo } from "@/components/FalhaConsumo";
 import { fetchPaginado, norm, TAMANHOS_PRINCIPAIS } from "@/lib/consumo";
 import type { EpiCalc } from "@/lib/estoque-calc";
 
@@ -37,7 +38,7 @@ type Linha = {
 };
 
 export function PlanejamentoTamanho() {
-  const { metricaDe } = useEpiMetrics();
+  const { metricaDe, consumoIndisponivel, erroMovs, consultandoMovs, recarregarConsumo } = useEpiMetrics();
   const [tipoF, setTipoF] = useState<"all" | Tipo>("all");
   const [tamF, setTamF] = useState("all");
   const [busca, setBusca] = useState("");
@@ -110,8 +111,19 @@ export function PlanejamentoTamanho() {
   const pctBase = (l: Linha) => l.epi && l.pessoas > 0 ? Math.round((l.estoque / l.pessoas) * 100) : null;
   const nome = (l: Linha) => l.epi?.nome ?? `${l.tipo} ${l.tam} (sem EPI cadastrado)`;
 
+  if (consumoIndisponivel) return (
+    <FalhaConsumo onRetry={() => recarregarConsumo()} tentando={consultandoMovs}>
+      O planejamento por tamanho depende do consumo e não é exibido até a leitura funcionar.
+    </FalhaConsumo>
+  );
+
   return (
     <div className="space-y-6">
+      {erroMovs && (
+        <FalhaConsumo onRetry={() => recarregarConsumo()} tentando={consultandoMovs}>
+          A atualização falhou; os valores abaixo são da última leitura bem-sucedida.
+        </FalhaConsumo>
+      )}
       <div className="grid gap-3 grid-cols-2 xl:grid-cols-4">
         <StatCard icon={UserCheck} label="Tamanhos cadastrados" value={dados.completos} hint="colaboradores ativos com camisa, calça e bota" />
         <StatCard icon={UserX} label="Tamanhos pendentes" value={dados.pendentes.length} tone={dados.pendentes.length ? "warning" : "neutral"} hint="colaboradores com algum tamanho em branco" />

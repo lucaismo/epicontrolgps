@@ -22,6 +22,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Info } from "lucide-react";
 import { fetchEntregasDesde } from "@/lib/consumo";
 import { PlanejamentoTamanho } from "@/components/PlanejamentoTamanho";
+import { FalhaConsumo } from "@/components/FalhaConsumo";
+
+const SEM_ENTREGAS: Awaited<ReturnType<typeof fetchEntregasDesde>> = [];
 
 
 
@@ -96,10 +99,13 @@ function ComprasPage() {
   });
 
   const desde = useMemo(() => new Date(Date.now() - 365 * DIA_MS).toISOString(), []);
-  const { data: movs = [] } = useQuery({
+  const { data: movsLidas, isError: erroConsumo, isFetching: consultandoConsumo, refetch: recarregarConsumo } = useQuery({
     queryKey: ["compras-movs"],
     queryFn: () => fetchEntregasDesde(desde),
   });
+  const movs = movsLidas ?? SEM_ENTREGAS;
+  // Falha sem nenhuma leitura anterior: não há consumo conhecido, e isso não é consumo zero.
+  const consumoIndisponivel = erroConsumo && movsLidas === undefined;
 
   const { data: pedidos = [] } = useQuery({
     queryKey: ["compras-pedidos"],
@@ -140,7 +146,8 @@ function ComprasPage() {
   const [ajustesCarregados, setAjustesCarregados] = useState(false);
   const [justs, setJusts] = useState<Record<string, string>>({});
   useEffect(() => {
-    if (ajustesCarregados || !linhas.length || salvosLoading) return;
+    // Sem o consumo lido, a sugestão ainda não existe: não preencher as quantidades com zero.
+    if (ajustesCarregados || !linhas.length || salvosLoading || movsLidas === undefined) return;
     const map: Record<string, number> = {};
     const js: Record<string, string> = {};
     for (const l of linhas) {
@@ -424,7 +431,16 @@ function ComprasPage() {
         ))}
       </div>
 
-      {visao === "tamanho" ? <PlanejamentoTamanho /> : <>
+      {visao === "tamanho" ? <PlanejamentoTamanho /> : consumoIndisponivel ? (
+        <FalhaConsumo onRetry={() => recarregarConsumo()} tentando={consultandoConsumo}>
+          O planejamento de compras depende do consumo e não é exibido até a leitura funcionar.
+        </FalhaConsumo>
+      ) : <>
+      {erroConsumo && (
+        <FalhaConsumo onRetry={() => recarregarConsumo()} tentando={consultandoConsumo}>
+          A atualização falhou; os valores abaixo são da última leitura bem-sucedida.
+        </FalhaConsumo>
+      )}
 
       <div className="grid gap-3 grid-cols-2 xl:grid-cols-4">
         <StatCard icon={AlertTriangle} label="EPIs em ruptura" value={resumo.ruptura} tone={resumo.ruptura ? "danger" : "neutral"} hint="acabam antes da reposição" />

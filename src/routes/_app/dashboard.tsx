@@ -7,7 +7,8 @@ import { CheckCircle2, Package, ArrowUpRight, ShoppingCart, TriangleAlert, Calen
 import { ResponsiveContainer, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Line, ComposedChart } from "recharts";
 import { useEpiMetrics } from "@/hooks/use-epi-metrics";
 import { DIA_MS } from "@/lib/estoque-calc";
-import { fetchPaginado } from "@/lib/consumo";
+import { buscarEvolucaoEstoque, buscarMovimentacoesPeriodo, type ClienteLeitura } from "@/lib/movimentacoes-vigentes";
+import { ENTRADA_TIPOS, SAIDA_TIPOS, montarEvolucao, reconstruirSaldo } from "@/lib/evolucao-estoque";
 import { integrarInteligencia } from "@/lib/inteligencia-integracao";
 import { InteligenciaOperacional } from "@/components/InteligenciaOperacional";
 import { Button } from "@/components/ui/button";
@@ -43,9 +44,6 @@ type EpiRow = {
 };
 
 const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-const MESES_CURTO = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-const ENTRADA_TIPOS = new Set(["entrada_estoque", "ajuste_entrada", "devolucao_normal"]);
-const SAIDA_TIPOS = new Set(["entrega", "ajuste_saida"]);
 const COR_ENTRADA = "var(--success-ink)";
 const COR_SAIDA = "var(--primary)";
 
@@ -83,54 +81,25 @@ function Dashboard() {
     },
   });
 
-  // Movimentações do período selecionado (paginado em lotes de 1.000)
+  // Movimentações VIGENTES do período selecionado (lotes de 1.000): canceladas, originais de
+  // retificação e compensações de estoque não entram em entregas, custo, categorias e rankings.
   const { data: movs = [], isLoading: carregandoPeriodo, isError: erroPeriodo } = useQuery({
     queryKey: ["dashboard-movs", ano, mes],
-    queryFn: () => fetchPaginado<any>((from, to) => supabase
-      .from("movimentacoes")
-      .select("tipo,quantidade,epi_id,colaborador_id,data_movimentacao,epis(nome,categoria,custo_unitario),colaboradores(nome,matricula,turno)")
-      .gte("data_movimentacao", periodo.inicio)
-      .lt("data_movimentacao", periodo.fim)
-      .order("data_movimentacao", { ascending: true })
-      .order("id", { ascending: true })
-      .range(from, to)),
+    queryFn: () => buscarMovimentacoesPeriodo(supabase as unknown as ClienteLeitura, {
+      inicio: periodo.inicio, fim: periodo.fim,
+      colunas: "id,tipo,quantidade,epi_id,colaborador_id,data_movimentacao,epis(nome,categoria,custo_unitario),colaboradores(nome,matricula,turno)",
+    }),
   });
 
-  // Evolução: últimos 6 meses até o período selecionado (+ movimentações posteriores
-  // até hoje, para reconstruir o saldo histórico a partir do estoque atual)
+  // Evolução: últimos 6 meses até o período selecionado (+ movimentações posteriores até hoje).
+  // Entradas e saídas vêm das vigentes; o saldo é reconstruído pelo histórico físico completo,
+  // que inclui as compensações (ver evolucao-estoque.ts).
   const { data: evolucaoRaw, isLoading: carregandoEvolucao, isError: erroEvolucao } = useQuery({
     queryKey: ["dashboard-evolucao", ano, mes],
     queryFn: async () => {
-      const inicio6 = new Date(ano, mes - 5, 1, 0, 0, 0);
-      const data = await fetchPaginado<any>((from, to) => supabase
-        .from("movimentacoes")
-        .select("tipo,quantidade,data_movimentacao")
-        .gte("data_movimentacao", inicio6.toISOString())
-        .order("data_movimentacao", { ascending: true })
-        .order("id", { ascending: true })
-        .range(from, to));
-      const buckets: { key: string; label: string; entradas: number; saidas: number }[] = [];
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(ano, mes - i, 1);
-        buckets.push({ key: `${d.getFullYear()}-${d.getMonth()}`, label: `${MESES_CURTO[d.getMonth()]}/${String(d.getFullYear()).slice(2)}`, entradas: 0, saidas: 0 });
-      }
-      const idx = new Map(buckets.map((b, i) => [b.key, i]));
-      let liquidoPosterior = 0; // entradas − saídas ocorridas após o fim do período
-      const fimMs = new Date(periodo.fim).getTime();
-      for (const m of (data ?? []) as any[]) {
-        const d = new Date(m.data_movimentacao);
-        const q = Number(m.quantidade ?? 0);
-        if (d.getTime() >= fimMs) {
-          if (ENTRADA_TIPOS.has(m.tipo)) liquidoPosterior += q;
-          else if (SAIDA_TIPOS.has(m.tipo)) liquidoPosterior -= q;
-          continue;
-        }
-        const i = idx.get(`${d.getFullYear()}-${d.getMonth()}`);
-        if (i === undefined) continue;
-        if (ENTRADA_TIPOS.has(m.tipo)) buckets[i].entradas += q;
-        else if (SAIDA_TIPOS.has(m.tipo)) buckets[i].saidas += q;
-      }
-      return { buckets, liquidoPosterior };
+      const { vigentes, fisicas } = await buscarEvolucaoEstoque(
+        supabase as unknown as ClienteLeitura, new Date(ano, mes - 5, 1, 0, 0, 0).toISOString());
+      return montarEvolucao(vigentes, fisicas, ano, mes);
     },
   });
 
@@ -181,17 +150,7 @@ function Dashboard() {
   }, [pedidos, epis]);
 
   // Evolução do estoque: reconstrói o saldo ao fim de cada mês a partir do estoque atual
-  const evolucao = useMemo(() => {
-    const buckets = evolucaoRaw?.buckets ?? [];
-    let saldo = estoque.estoqueTotal - (evolucaoRaw?.liquidoPosterior ?? 0);
-    const out: (typeof buckets[number] & { saldo: number })[] = [];
-    for (let i = buckets.length - 1; i >= 0; i--) {
-      out[i] = { ...buckets[i], saldo: Math.max(0, saldo) };
-      saldo -= buckets[i].entradas - buckets[i].saidas;
-    }
-    return out;
-  }, [evolucaoRaw, estoque.estoqueTotal]);
-
+  const evolucao = useMemo(() => reconstruirSaldo(evolucaoRaw, estoque.estoqueTotal), [evolucaoRaw, estoque.estoqueTotal]);
 
   const periodoStats = useMemo(() => {
     const entregas = movs.filter((m) => m.tipo === "entrega");

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { fetchPaginado } from "@/lib/consumo";
+import { buscarMovimentacoesPeriodo, type ClienteLeitura } from "@/lib/movimentacoes-vigentes";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
@@ -121,10 +121,11 @@ function Relatorios() {
   const { data: movs = [] } = useQuery({ queryKey: ["rel-movs", ano, mes], queryFn: async () => {
     const ini = new Date(ano, mes, 1).toISOString();
     const fim = new Date(ano, mes + 1, 1).toISOString();
-    const rows = await fetchPaginado<any>((a, b) => supabase.from("movimentacoes")
-      .select("*, epis(nome,categoria,codigo_produto,custo_unitario), colaboradores(nome,matricula,funcao)")
-      .gte("data_movimentacao", ini).lt("data_movimentacao", fim)
-      .order("data_movimentacao", { ascending: false }).order("id").range(a, b));
+    // Movimentações vigentes: sem canceladas, sem a original de uma retificação e sem compensações.
+    const rows = await buscarMovimentacoesPeriodo(supabase as unknown as ClienteLeitura, {
+      inicio: ini, fim, recentesPrimeiro: true,
+      colunas: "*, epis(nome,categoria,codigo_produto,custo_unitario), colaboradores(nome,matricula,funcao)",
+    });
     const userIds = Array.from(new Set(rows.map((r: any) => r.usuario_responsavel).filter(Boolean)));
     let profMap = new Map<string, any>();
     if (userIds.length) {
