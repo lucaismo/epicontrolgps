@@ -80,7 +80,7 @@
       {
         "name": "list_movimentacoes",
         "title": "Últimas movimentações",
-        "description": "Lista movimentações de estoque (entregas, devoluções, ajustes, entradas) mais recentes, com filtros opcionais por tipo e período.",
+        "description": "Lista movimentações de estoque (entregas, devoluções, ajustes, entradas) vigentes mais recentes (entregas canceladas, substituídas por correção e estornos de estoque não aparecem), com filtros opcionais por tipo e período.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
