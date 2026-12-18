@@ -33,7 +33,7 @@ rm -f -- "$DIR/e43_legado.json" "$DIR/e43_ledger.json"
 exec > >(tee -a "$DIR/results_etapa4_3.log") 2>&1
 started=0
 cleanup() {
-  code=$?
+  code=${rc:-$?}
   if [[ "$started" == 1 ]]; then
     if setpriv --reuid=1000 --regid=1000 --clear-groups pg_ctl -D "$DIR/data" -m fast -w stop; then
       # Caminho fixo, validado; nenhum rm/drop em conexão externa.
@@ -82,7 +82,8 @@ rest_start() {
   for _ in $(seq 1 100); do [[ -S "$SOCK" ]] && return 0; sleep 0.1; done
   echo 'E3: PostgREST não iniciou' >&2; cat "$DIR/postgrest_etapa4_3.log" >&2; exit 1
 }
-trap 'rc=$?; rest_stop; ( exit "$rc" ); cleanup' EXIT
+# Em caso de reprovação o cluster também é parado e descartado (rc guarda o código de saída).
+trap 'rc=$?; rest_stop; cleanup' EXIT
 : > "$DIR/postgrest_etapa4_3.log"
 
 for f in "$ROOT"/supabase/migrations/*.sql; do "${PSQL[@]}" -q -f "$f" > /dev/null; done

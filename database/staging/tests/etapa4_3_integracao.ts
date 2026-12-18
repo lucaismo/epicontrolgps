@@ -154,7 +154,7 @@ const antes = await evolucao();
 const ids: Record<string, string> = {};
 
 await teste("cenário: entregas, cancelamento, retificação, troca automática e entrada gravados pelas RPCs reais", async () => {
-  await entregar(1, EPI.normal, 4, 2); await entregar(1, EPI.normal, 6, 0);
+  await entregar(1, EPI.normal, 4, 2); await entregar(6, EPI.normal, 6, 0);
   await entregar(2, EPI.cancelada, 3, 1); await entregar(3, EPI.cancelada, 9, 1); ids.cancelada = await cancelar(3, EPI.cancelada);
   await entregar(4, EPI.retificada, 2, 1); ids.original = await editar(4, EPI.retificada, 8);
   await entregar(5, EPI.camisaM, 1, 2); await entregar(5, EPI.camisaG, 1, 0);
@@ -170,7 +170,7 @@ await teste("fonte: Dashboard e Relatórios leem a " + (LEDGER ? "visão vigente
   if (LEDGER) verdade(!pedidosHttp.includes(`/${FONTE_LEGADA}`), "a tabela bruta foi consultada pelos indicadores com o ledger ativo");
   else igual(sql(`SELECT to_regclass('public.${FONTE_VIGENTES}') IS NULL`), "t");
   pedidosHttp.length = 0; await evolucao();
-  igual([...new Set(pedidosHttp)].sort(), LEDGER ? [`/${FONTE_LEGADA}`, `/${FONTE_VIGENTES}`] : [`/${FONTE_LEGADA}`, `/${FONTE_VIGENTES}`]);
+  igual([...new Set(pedidosHttp)].sort(), LEDGER ? [`/${FONTE_LEGADA}`, `/${FONTE_VIGENTES}`] : [`/${FONTE_LEGADA}`]);
 });
 await teste("1 entregas normais: quantidade, custo e categoria do período", () => {
   igual([D2.totalEntregas, D2.custo, D2.porCat], [5, 4 * 2 + 1 * 7, { "Cabeça": 4, Uniformes: 1 }]);

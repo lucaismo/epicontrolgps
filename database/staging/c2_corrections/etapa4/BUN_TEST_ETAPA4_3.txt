@@ -1,0 +1,6 @@
+(pass) sinais operacionais > ordenação: CRITICA > ALTA > MEDIA > BAIXA [0.08ms]
+
+ 94 pass
+ 0 fail
+ 215 expect() calls
+Ran 94 tests across 9 files. [96.00ms]

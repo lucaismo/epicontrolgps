@@ -1,0 +1,51 @@
+waiting for server to start.... done
+server started
+ISOLAMENTO VALIDADO: /tmp/epi-c2-pg | 55433 | epi_c2_staging | TCP desativado
+psql:/dev-server/supabase/migrations/20260620164814_b675a096-c536-499a-a3ba-52b18ab9af97.sql:7: NOTICE:  constraint "colaboradores_matricula_formato_chk" of relation "colaboradores" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:22: NOTICE:  policy "Admin consulta auditoria" for relation "public.auditoria" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:55: NOTICE:  trigger "trg_auditoria_epis" for relation "public.epis" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:59: NOTICE:  trigger "trg_auditoria_colaboradores" for relation "public.colaboradores" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:63: NOTICE:  trigger "trg_auditoria_movimentacoes" for relation "public.movimentacoes" does not exist, skipping
+psql:/dev-server/supabase/migrations/20260731183738_3ba30ac2-d0e9-4912-a7b9-bdea23c07dac.sql:67: NOTICE:  trigger "trg_auditoria_inventarios" for relation "public.inventarios" does not exist, skipping
+== FASE L: banco como o da operação hoje (sem ledger, sem a visão) ==
+ok   - cenário: entregas, cancelamento, retificação, troca automática e entrada gravados pelas RPCs reais
+ok   - fonte: Dashboard e Relatórios leem a tabela atual (reserva, a visão não existe)
+ok   - 1 entregas normais: quantidade, custo e categoria do período
+ok   - 2 e 3 cancelada e original retificada não contam: entregas, custo e categoria só com as vigentes
+ok   - 4 compensações não viram entrada nos rankings nem movimentação do período
+ok   - 5 troca automática: a baixa do tamanho anterior aparece uma vez e não é entrega
+ok   - 7 evolução: entradas e saídas de cada mês só com as vigentes
+ok   - 6 reconstrução do estoque físico: saldo de cada mês igual ao de antes (o histórico atual não guarda o que foi excluído)
+ok   - 8 relatório de movimentações: uma linha por movimentação vigente, sem cancelada, sem duplicidade de retificação
+ok   - 8 relatório: colunas exportadas, dados do EPI e do colaborador e ordem da mais recente para a mais antiga
+ok   - 9 MCP: entregas vigentes, sem a cancelada nem a original; estornos não aparecem como ajuste
+ok   - 9 MCP: limite, ordem da mais recente para a mais antiga e filtro de data
+ok   - 9 MCP: sem sessão a consulta falha (permissões do usuário preservadas); não recorre à tabela
+ok   - 10 falha de leitura: Dashboard, Relatórios e consumo propagam o erro; nada vira zero
+E4.3 fase legado: 14 aprovados, 0 reprovados
+== FASE V: mesma base com a migration consolidada aplicada ==
+psql:/dev-server/database/migration_oficial/0004_ach02l_ledger_consolidado.sql:205: NOTICE:  trigger "trg_validar_inventario_item_status" for relation "public.inventario_itens" does not exist, skipping
+ok   - cenário: entregas, cancelamento, retificação, troca automática e entrada gravados pelas RPCs reais
+ok   - fonte: Dashboard e Relatórios leem a visão vigente; só a evolução lê também a tabela, para o saldo físico
+ok   - 1 entregas normais: quantidade, custo e categoria do período
+ok   - 2 e 3 cancelada e original retificada não contam: entregas, custo e categoria só com as vigentes
+ok   - 4 compensações não viram entrada nos rankings nem movimentação do período
+ok   - 5 troca automática: a baixa do tamanho anterior aparece uma vez e não é entrega
+ok   - 7 evolução: entradas e saídas de cada mês só com as vigentes
+ok   - 6 reconstrução do estoque físico: saldo de cada mês com a entrega cancelada, a original e as compensações nas datas reais
+ok   - 6 preservar as compensações é necessário: só com as vigentes o saldo do mês da entrega cancelada sairia errado
+ok   - pelo histórico bruto os indicadores estariam inflados (o defeito corrigido)
+ok   - 8 relatório de movimentações: uma linha por movimentação vigente, sem cancelada, sem duplicidade de retificação
+ok   - 8 relatório: colunas exportadas, dados do EPI e do colaborador e ordem da mais recente para a mais antiga
+ok   - 9 MCP: entregas vigentes, sem a cancelada nem a original; estornos não aparecem como ajuste
+ok   - 9 MCP: limite, ordem da mais recente para a mais antiga e filtro de data
+ok   - 9 MCP: sem sessão a consulta falha (permissões do usuário preservadas); não recorre à tabela
+ok   - 10 falha de leitura: Dashboard, Relatórios e consumo propagam o erro; nada vira zero
+E4.3 fase ledger: 16 aprovados, 0 reprovados
+== EQUIVALÊNCIA: mesmos eventos nas duas fases devem dar os mesmos números ==
+ok   - 10 grupos de indicadores (Dashboard, Relatórios, MCP) idênticos nas duas fases
+MIGRATION INALTERADA: sha256=a75850356ac19d66faff4ca934b3c977581589850ba1b7d5511076501d72de5f
+APROVADO — Etapa 4.3: Dashboard, Relatórios e MCP validados por HTTP local nas duas fases, com resultados equivalentes; nada remoto; cluster será parado e descartado
+waiting for server to shut down.... done
+server stopped
+exit=0

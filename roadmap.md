@@ -68,6 +68,10 @@
 ## Etapa 4.2 — Compras, EPIs, Planejamento por tamanho e indicadores do Dashboard, exclusivamente local
 - [x] Diagnóstico: nenhum arquivo de aplicação precisou mudar; o motor de estoque recebe só entregas vigentes.
 - [x] 7 testes unitários do motor e 29 por HTTP local em três rodadas, com resultados idênticos nos dois bancos; resultados em c2_corrections/etapa4/RESULTS_ETAPA4_2.md.
-- [ ] Etapa 4.3 (aguarda autorização expressa do Lucas): duas consultas próprias do Dashboard, Relatórios e MCP ainda leem o histórico bruto.
-- [ ] Falha de leitura do consumo aparece como consumo zero em Compras, EPIs e Planejamento por tamanho: aguarda decisão do Lucas.
+- [x] Etapa 4.3 e falha de leitura do consumo: tratadas abaixo.
 
+## Etapa 4.3 — Dashboard, Relatórios, MCP e falha de leitura do consumo, exclusivamente local
+- [x] Dashboard (período e evolução), Relatórios e consulta MCP leem as movimentações vigentes; o saldo da evolução usa o histórico físico completo.
+- [x] Compras, EPIs e Planejamento por tamanho mostram falha de leitura com "Tentar novamente" em vez de consumo zero.
+- [x] 14 testes unitários novos, 30 por HTTP local + equivalência em três rodadas, verificação das telas no ambiente de revisão; resultados em c2_corrections/etapa4/RESULTS_ETAPA4_3.md.
+- [ ] Aplicação da migration em ambiente remoto e conferência com login e dados reais: aguardam autorização expressa do Lucas.
