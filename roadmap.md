@@ -75,3 +75,8 @@
 - [x] Compras, EPIs e Planejamento por tamanho mostram falha de leitura com "Tentar novamente" em vez de consumo zero.
 - [x] 14 testes unitários novos, 30 por HTTP local + equivalência em três rodadas, verificação das telas no ambiente de revisão; resultados em c2_corrections/etapa4/RESULTS_ETAPA4_3.md.
 - [ ] Aplicação da migration em ambiente remoto e conferência com login e dados reais: aguardam autorização expressa do Lucas.
+
+## Apontamentos de segurança (17 selecionados em 17/12)
+- [x] Buscas do MCP (colaboradores e EPIs): texto digitado não altera mais as condições da busca.
+- [ ] 14 apontamentos de permissão no banco (entregas, exclusão de entrega, entrada de estoque, finalização de inventário, autoria, nomes de responsáveis, pedidos de compra): exigem alterar funções e permissões no banco em uso; aguardam autorização expressa do Lucas. Correções das funções já validadas localmente nos patches C2 01, 03 e 04.
+- [ ] Consulta "existe administrador?" da tela de entrada: usada antes do login para liberar o primeiro cadastro; aguarda decisão do Lucas.

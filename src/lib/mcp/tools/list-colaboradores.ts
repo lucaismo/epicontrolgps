@@ -1,6 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { supabaseForUser } from "../supabase";
+import { padraoContem } from "../filtro";
 
 export default defineTool({
   name: "list_colaboradores",
@@ -20,7 +21,10 @@ export default defineTool({
       .eq("status", status ?? "ativo")
       .order("nome")
       .limit(limit ?? 50);
-    if (query) q = q.or(`nome.ilike.%${query}%,matricula.ilike.%${query}%`);
+    if (query) {
+      const padrao = padraoContem(query);
+      q = q.or(`nome.ilike.${padrao},matricula.ilike.${padrao}`);
+    }
     const { data, error } = await q;
     if (error) return { content: [{ type: "text", text: error.message }], isError: true };
     return {
